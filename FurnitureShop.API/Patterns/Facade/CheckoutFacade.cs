@@ -1,5 +1,6 @@
 using FurnitureShop.API.Models;
 using FurnitureShop.API.Patterns.Builder;
+using FurnitureShop.API.Patterns.Decorator;
 using FurnitureShop.API.Patterns.Strategy;
 using FurnitureShop.API.Patterns.State;
 using FurnitureShop.API.Patterns.Observer;
@@ -152,6 +153,85 @@ namespace FurnitureShop.API.Patterns.Facade
             }
         }
 
+        // FACADE PATTERN: Tính chi tiết giá sản phẩm (giá gốc → decorators → giảm giá → thuế → phí ship)
+        public async Task<OrderPriceBreakdown> CalculatePriceBreakdownAsync(PriceCalculationRequest request)
+        {
+            var result = new OrderPriceBreakdown();
+
+            // 1. Load products & build per-item breakdown
+            var productsForShipping = new List<(Product product, int qty, List<ProductAttribute> attrs)>();
+
+            foreach (var item in request.Items)
+            {
+                var product = await _context.Products
+                    .Include(p => p.Attributes)
+                    .FirstOrDefaultAsync(p => p.ProductId == item.ProductId);
+
+                if (product == null) continue;
+
+                var selectedAttrs = product.Attributes
+                    .Where(a => item.SelectedAttributeIds.Contains(a.AttributeId))
+                    .ToList();
+
+                var builder = new DecoratedProductBuilder(product)
+                    .WithAttributes(selectedAttrs);
+
+                if (request.DiscountPercent > 0)
+                    builder.WithDiscount(request.DiscountPercent, request.DiscountLabel ?? "Khuyến mãi");
+
+                if (request.ApplyTax)
+                    builder.WithTax(request.TaxPercent);
+
+                var breakdown = builder.GetPriceBreakdown();
+
+                result.Items.Add(new ItemPriceBreakdown
+                {
+                    ProductId = product.ProductId,
+                    ProductName = product.Name,
+                    Quantity = item.Quantity,
+                    OriginalPrice = breakdown.OriginalPrice,
+                    ProductDiscountAmount = breakdown.ProductDiscountAmount,
+                    PriceAfterProductDiscount = breakdown.PriceAfterProductDiscount,
+                    AttributesAdjustment = breakdown.AttributesAdjustment,
+                    PriceAfterAttributes = breakdown.PriceAfterAttributes,
+                    AdditionalDiscountPercent = breakdown.AdditionalDiscountPercent,
+                    AdditionalDiscountAmount = breakdown.AdditionalDiscountAmount,
+                    AdditionalDiscountLabel = breakdown.AdditionalDiscountLabel,
+                    PriceAfterDiscount = breakdown.PriceAfterDiscount,
+                    TaxPercent = breakdown.TaxPercent,
+                    TaxAmount = breakdown.TaxAmount,
+                    FinalUnitPrice = breakdown.FinalUnitPrice,
+                    LineTotal = breakdown.FinalUnitPrice * item.Quantity
+                });
+
+                productsForShipping.Add((product, item.Quantity, selectedAttrs));
+            }
+
+            // 2. Tính phí vận chuyển
+            if (request.ShippingInfo != null)
+            {
+                var shippingContext = await BuildShippingContextAsync(productsForShipping, request.ShippingInfo);
+                await LoadShippingStrategiesAsync();
+                var (shippingFee, _) = _shippingCalculator.CalculateBestShippingFee(shippingContext);
+                result.ShippingFee = shippingFee;
+            }
+
+            // 3. Tổng hợp
+            result.SubTotal = result.Items.Sum(i => i.FinalUnitPrice * i.Quantity);
+            result.TotalDiscount = result.Items.Sum(i => (i.ProductDiscountAmount + i.AdditionalDiscountAmount) * i.Quantity);
+            result.TotalTax = result.Items.Sum(i => i.TaxAmount * i.Quantity);
+            result.TotalAmount = result.SubTotal + result.ShippingFee;
+
+            Console.WriteLine($"\n💰 Price Breakdown Summary:");
+            Console.WriteLine($"   SubTotal:  {result.SubTotal:N0}đ");
+            Console.WriteLine($"   Discount:  -{result.TotalDiscount:N0}đ");
+            Console.WriteLine($"   Tax:       +{result.TotalTax:N0}đ");
+            Console.WriteLine($"   Shipping:  +{result.ShippingFee:N0}đ");
+            Console.WriteLine($"   Total:     {result.TotalAmount:N0}đ");
+
+            return result;
+        }
+
         // FACADE PATTERN: Calculate shipping fee preview
         public async Task<List<ShippingOptionDto>> GetShippingOptionsAsync(
             List<int> productIds,
@@ -249,5 +329,48 @@ namespace FurnitureShop.API.Patterns.Facade
         public string Name { get; set; } = string.Empty;
         public decimal Fee { get; set; }
         public int EstimatedDays { get; set; }
+    }
+
+    // Request tính giá chi tiết
+    public class PriceCalculationRequest
+    {
+        public List<OrderItemDto> Items { get; set; } = new();
+        public decimal DiscountPercent { get; set; } = 0;        // % giảm giá thêm (coupon…)
+        public string? DiscountLabel { get; set; }
+        public bool ApplyTax { get; set; } = false;
+        public decimal TaxPercent { get; set; } = 10;            // VAT mặc định 10%
+        public ShippingInfoDto? ShippingInfo { get; set; }       // Null = bỏ qua phí ship
+    }
+
+    // Chi tiết giá một dòng sản phẩm trong đơn
+    public class ItemPriceBreakdown
+    {
+        public int ProductId { get; set; }
+        public string ProductName { get; set; } = string.Empty;
+        public int Quantity { get; set; }
+        public decimal OriginalPrice { get; set; }              // Giá gốc
+        public decimal ProductDiscountAmount { get; set; }      // Giảm giá sẵn trên SP
+        public decimal PriceAfterProductDiscount { get; set; }  // = DiscountPrice / BasePrice
+        public decimal AttributesAdjustment { get; set; }       // Phụ phí attributes (màu, chất liệu…)
+        public decimal PriceAfterAttributes { get; set; }       // Sau cộng attributes
+        public decimal AdditionalDiscountPercent { get; set; }  // % giảm thêm
+        public decimal AdditionalDiscountAmount { get; set; }   // Tiền giảm thêm
+        public string AdditionalDiscountLabel { get; set; } = "";
+        public decimal PriceAfterDiscount { get; set; }         // Sau tất cả giảm giá
+        public decimal TaxPercent { get; set; }                 // % thuế
+        public decimal TaxAmount { get; set; }                  // Tiền thuế
+        public decimal FinalUnitPrice { get; set; }             // Đơn giá cuối
+        public decimal LineTotal { get; set; }                  // FinalUnitPrice × Quantity
+    }
+
+    // Tổng hợp giá cả đơn hàng
+    public class OrderPriceBreakdown
+    {
+        public List<ItemPriceBreakdown> Items { get; set; } = new();
+        public decimal SubTotal { get; set; }       // Tổng tiền hàng (sau mọi giảm giá + thuế)
+        public decimal TotalDiscount { get; set; }  // Tổng tiền đã giảm
+        public decimal TotalTax { get; set; }        // Tổng thuế
+        public decimal ShippingFee { get; set; }     // Phí vận chuyển
+        public decimal TotalAmount { get; set; }     // Tổng thanh toán
     }
 }

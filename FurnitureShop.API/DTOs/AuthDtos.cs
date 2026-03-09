@@ -64,4 +64,44 @@ namespace FurnitureShop.API.DTOs
         string FullName,
         string Role
     );
+
+    /// <summary>
+    /// DTO cập nhật thông tin hồ sơ cá nhân (tên, địa chỉ)
+    /// </summary>
+    public record UpdateProfileDto(
+        [Required] int UserId,
+        [Required][StringLength(100)] string FullName,
+        [StringLength(300)] string? Address,
+        [StringLength(100)] string? City,
+        [StringLength(100)] string? District,
+        [StringLength(100)] string? Ward
+    );
+
+    /// <summary>
+    /// DTO đổi mật khẩu (yêu cầu xác nhận mật khẩu cũ)
+    /// </summary>
+    public record ChangePasswordDto(
+        [Required] int UserId,
+        [Required] string OldPassword,
+        [Required][StringLength(100, MinimumLength = 6)] string NewPassword
+    );
+
+    /// <summary>
+    /// DTO gửi OTP để xác minh đổi email / số điện thoại
+    /// </summary>
+    public record SendOtpForContactUpdateDto(
+        [Required] int UserId,
+        [Required] string ContactType,
+        [Required] string NewValue
+    );
+
+    /// <summary>
+    /// DTO xác nhận OTP và cập nhật email / số điện thoại
+    /// </summary>
+    public record UpdateContactDto(
+        [Required] int UserId,
+        [Required] string ContactType,
+        [Required] string NewValue,
+        [Required][StringLength(6, MinimumLength = 6)] string OtpCode
+    );
 }

@@ -77,8 +77,9 @@ namespace FurnitureShop.API.Migrations
                         {
                             CategoryId = 1,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nội thất phòng khách sang trọng",
                             DisplayOrder = 1,
-                            ImageUrl = "/images/phong-khach.jpg",
+                            ImageUrl = "/images/categories/phong-khach.jpg",
                             IsActive = true,
                             Name = "Phòng Khách",
                             Slug = "phong-khach"
@@ -87,8 +88,9 @@ namespace FurnitureShop.API.Migrations
                         {
                             CategoryId = 2,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nội thất phòng ngủ êm ái",
                             DisplayOrder = 2,
-                            ImageUrl = "/images/phong-ngu.jpg",
+                            ImageUrl = "/images/categories/phong-ngu.jpg",
                             IsActive = true,
                             Name = "Phòng Ngủ",
                             Slug = "phong-ngu"
@@ -97,18 +99,31 @@ namespace FurnitureShop.API.Migrations
                         {
                             CategoryId = 3,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nội thất phòng ăn tinh tế",
                             DisplayOrder = 3,
-                            ImageUrl = "/images/phong-an.jpg",
+                            ImageUrl = "/images/categories/phong-an.jpg",
                             IsActive = true,
                             Name = "Phòng Ăn",
                             Slug = "phong-an"
                         },
                         new
                         {
+                            CategoryId = 10,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nội thất văn phòng tại nhà",
+                            DisplayOrder = 4,
+                            ImageUrl = "/images/categories/phong-lam-viec.jpg",
+                            IsActive = true,
+                            Name = "Phòng Làm Việc",
+                            Slug = "phong-lam-viec"
+                        },
+                        new
+                        {
                             CategoryId = 4,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Sofa các loại",
                             DisplayOrder = 1,
-                            ImageUrl = "/images/sofa.jpg",
+                            ImageUrl = "/images/categories/sofa.jpg",
                             IsActive = true,
                             Name = "Sofa",
                             ParentId = 1,
@@ -118,8 +133,9 @@ namespace FurnitureShop.API.Migrations
                         {
                             CategoryId = 5,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Bàn nước, bàn trà",
                             DisplayOrder = 2,
-                            ImageUrl = "/images/ban-nuoc.jpg",
+                            ImageUrl = "/images/categories/ban-tra.jpg",
                             IsActive = true,
                             Name = "Bàn Trà",
                             ParentId = 1,
@@ -127,10 +143,47 @@ namespace FurnitureShop.API.Migrations
                         },
                         new
                         {
+                            CategoryId = 11,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Ghế đọc sách, ghế nghỉ",
+                            DisplayOrder = 3,
+                            ImageUrl = "/images/categories/ghe-thu-gian.jpg",
+                            IsActive = true,
+                            Name = "Ghế Thư Giãn",
+                            ParentId = 1,
+                            Slug = "ghe-thu-gian"
+                        },
+                        new
+                        {
+                            CategoryId = 12,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Kệ tivi, tủ tivi",
+                            DisplayOrder = 4,
+                            ImageUrl = "/images/categories/tu-tivi.jpg",
+                            IsActive = true,
+                            Name = "Tủ Tivi",
+                            ParentId = 1,
+                            Slug = "tu-tivi"
+                        },
+                        new
+                        {
+                            CategoryId = 13,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Kệ sách, kệ trang trí",
+                            DisplayOrder = 5,
+                            ImageUrl = "/images/categories/ke-trang-tri.jpg",
+                            IsActive = true,
+                            Name = "Kệ Trang Trí",
+                            ParentId = 1,
+                            Slug = "ke-trang-tri"
+                        },
+                        new
+                        {
                             CategoryId = 6,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Giường ngủ các loại",
                             DisplayOrder = 1,
-                            ImageUrl = "/images/giuong.jpg",
+                            ImageUrl = "/images/categories/giuong.jpg",
                             IsActive = true,
                             Name = "Giường",
                             ParentId = 2,
@@ -140,12 +193,109 @@ namespace FurnitureShop.API.Migrations
                         {
                             CategoryId = 7,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tủ đựng quần áo",
                             DisplayOrder = 2,
-                            ImageUrl = "/images/tu-quan-ao.jpg",
+                            ImageUrl = "/images/categories/tu-quan-ao.jpg",
                             IsActive = true,
                             Name = "Tủ Quần Áo",
                             ParentId = 2,
                             Slug = "tu-quan-ao"
+                        },
+                        new
+                        {
+                            CategoryId = 14,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Bàn phấn, gương",
+                            DisplayOrder = 3,
+                            ImageUrl = "/images/categories/ban-trang-diem.jpg",
+                            IsActive = true,
+                            Name = "Bàn Trang Điểm",
+                            ParentId = 2,
+                            Slug = "ban-trang-diem"
+                        },
+                        new
+                        {
+                            CategoryId = 15,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tab đầu giường",
+                            DisplayOrder = 4,
+                            ImageUrl = "/images/categories/tu-dau-giuong.jpg",
+                            IsActive = true,
+                            Name = "Tủ Đầu Giường",
+                            ParentId = 2,
+                            Slug = "tu-dau-giuong"
+                        },
+                        new
+                        {
+                            CategoryId = 16,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Bàn ăn các loại",
+                            DisplayOrder = 1,
+                            ImageUrl = "/images/categories/ban-an.jpg",
+                            IsActive = true,
+                            Name = "Bàn Ăn",
+                            ParentId = 3,
+                            Slug = "ban-an"
+                        },
+                        new
+                        {
+                            CategoryId = 17,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Ghế ăn, ghế bar",
+                            DisplayOrder = 2,
+                            ImageUrl = "/images/categories/ghe-an.jpg",
+                            IsActive = true,
+                            Name = "Ghế Ăn",
+                            ParentId = 3,
+                            Slug = "ghe-an"
+                        },
+                        new
+                        {
+                            CategoryId = 18,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tủ rượu, tủ bày đồ",
+                            DisplayOrder = 3,
+                            ImageUrl = "/images/categories/tu-ruou.jpg",
+                            IsActive = true,
+                            Name = "Tủ Rượu",
+                            ParentId = 3,
+                            Slug = "tu-ruou"
+                        },
+                        new
+                        {
+                            CategoryId = 19,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Bàn văn phòng, bàn máy tính",
+                            DisplayOrder = 1,
+                            ImageUrl = "/images/categories/ban-lam-viec.jpg",
+                            IsActive = true,
+                            Name = "Bàn Làm Việc",
+                            ParentId = 10,
+                            Slug = "ban-lam-viec"
+                        },
+                        new
+                        {
+                            CategoryId = 20,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Ghế xoay, ghế công thái học",
+                            DisplayOrder = 2,
+                            ImageUrl = "/images/categories/ghe-van-phong.jpg",
+                            IsActive = true,
+                            Name = "Ghế Văn Phòng",
+                            ParentId = 10,
+                            Slug = "ghe-van-phong"
+                        },
+                        new
+                        {
+                            CategoryId = 21,
+                            CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tủ đựng tài liệu",
+                            DisplayOrder = 3,
+                            ImageUrl = "/images/categories/tu-ho-so.jpg",
+                            IsActive = true,
+                            Name = "Tủ Hồ Sơ",
+                            ParentId = 10,
+                            Slug = "tu-ho-so"
                         });
                 });
 
@@ -188,6 +338,44 @@ namespace FurnitureShop.API.Migrations
                     b.HasKey("CollectionId");
 
                     b.ToTable("Collections");
+                });
+
+            modelBuilder.Entity("FurnitureShop.API.Models.Entities.CartItem", b =>
+                {
+                    b.Property<int>("CartItemId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CartItemId"));
+
+                    b.Property<DateTime>("AddedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CartId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SelectedAttributes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("CartItemId");
+
+                    b.HasIndex("CartId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("CartItems");
                 });
 
             modelBuilder.Entity("FurnitureShop.API.Models.Entities.OrderStatusHistory", b =>
@@ -266,7 +454,7 @@ namespace FurnitureShop.API.Migrations
                             ImageId = 1,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
                             DisplayOrder = 0,
-                            ImageUrl = "/images/sofa-da-cao-cap-luxury.jpg",
+                            ImageUrl = "/images/products/sofa-da-cao-cap-luxury.jpg",
                             IsPrimary = true,
                             ProductId = 1
                         },
@@ -275,7 +463,7 @@ namespace FurnitureShop.API.Migrations
                             ImageId = 2,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
                             DisplayOrder = 0,
-                            ImageUrl = "/images/sofa-ni-scandinavian.jpg",
+                            ImageUrl = "/images/products/sofa-ni-scandinavian.jpg",
                             IsPrimary = true,
                             ProductId = 2
                         },
@@ -284,7 +472,7 @@ namespace FurnitureShop.API.Migrations
                             ImageId = 3,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
                             DisplayOrder = 0,
-                            ImageUrl = "/images/ban-tra-go-oc-cho.jpg",
+                            ImageUrl = "/images/products/ban-tra-go-oc-cho.jpg",
                             IsPrimary = true,
                             ProductId = 3
                         },
@@ -293,7 +481,7 @@ namespace FurnitureShop.API.Migrations
                             ImageId = 4,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
                             DisplayOrder = 0,
-                            ImageUrl = "/images/giuong-ngu-nem-boc-vai.jpg",
+                            ImageUrl = "/images/products/giuong-ngu-nem-boc-vai.jpg",
                             IsPrimary = true,
                             ProductId = 4
                         },
@@ -302,10 +490,35 @@ namespace FurnitureShop.API.Migrations
                             ImageId = 5,
                             CreatedAt = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
                             DisplayOrder = 0,
-                            ImageUrl = "/images/tu-quan-ao-4-canh.jpg",
+                            ImageUrl = "/images/products/tu-quan-ao-4-canh.jpg",
                             IsPrimary = true,
                             ProductId = 5
                         });
+                });
+
+            modelBuilder.Entity("FurnitureShop.API.Models.Entities.ShoppingCart", b =>
+                {
+                    b.Property<int>("CartId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CartId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("CartId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("ShoppingCarts");
                 });
 
             modelBuilder.Entity("FurnitureShop.API.Models.Order", b =>
@@ -960,6 +1173,25 @@ namespace FurnitureShop.API.Migrations
                     b.Navigation("Parent");
                 });
 
+            modelBuilder.Entity("FurnitureShop.API.Models.Entities.CartItem", b =>
+                {
+                    b.HasOne("FurnitureShop.API.Models.Entities.ShoppingCart", "Cart")
+                        .WithMany("Items")
+                        .HasForeignKey("CartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FurnitureShop.API.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Cart");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("FurnitureShop.API.Models.Entities.OrderStatusHistory", b =>
                 {
                     b.HasOne("FurnitureShop.API.Models.Order", "Order")
@@ -980,6 +1212,17 @@ namespace FurnitureShop.API.Migrations
                         .IsRequired();
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("FurnitureShop.API.Models.Entities.ShoppingCart", b =>
+                {
+                    b.HasOne("FurnitureShop.API.Models.User", "User")
+                        .WithOne()
+                        .HasForeignKey("FurnitureShop.API.Models.Entities.ShoppingCart", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("FurnitureShop.API.Models.Order", b =>
@@ -1058,6 +1301,11 @@ namespace FurnitureShop.API.Migrations
             modelBuilder.Entity("FurnitureShop.API.Models.Collection", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("FurnitureShop.API.Models.Entities.ShoppingCart", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("FurnitureShop.API.Models.Order", b =>

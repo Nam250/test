@@ -1,6 +1,7 @@
 // src/pages/Login.jsx
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import '../index.css';
 
 const Login = () => {
@@ -11,6 +12,19 @@ const Login = () => {
     });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const { login, isAuthenticated, isAdmin } = useAuth();
+    const navigate = useNavigate();
+
+    // Redirect nếu đã đăng nhập
+    useEffect(() => {
+        if (isAuthenticated()) {
+            if (isAdmin()) {
+                navigate('/admin/dashboard');
+            } else {
+                navigate('/');
+            }
+        }
+    }, [isAuthenticated, isAdmin, navigate]);
 
     const handleChange = (e) => {
         const { name, value, type, checked } = e.target;
@@ -43,12 +57,15 @@ const Login = () => {
                 throw new Error(data.message || 'Tên đăng nhập hoặc mật khẩu không đúng');
             }
 
-            // Lưu token vào localStorage
-            localStorage.setItem('authToken', data.token);
-            localStorage.setItem('user', JSON.stringify(data.user));
+            // Lưu token và user thông qua AuthContext
+            login(data.token, data.user);
 
-            // Redirect về trang chủ
-            window.location.href = '/';
+            // Redirect dựa theo role - sử dụng window.location để force reload
+            if (data.user?.role === 'Admin' || data.user?.role === 1 || data.user?.role === '1') {
+                window.location.href = '/admin/dashboard';
+            } else {
+                window.location.href = '/';
+            }
         } catch (err) {
             setError(err.message);
         } finally {

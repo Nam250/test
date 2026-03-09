@@ -163,3 +163,5 @@ D:\MauTTPM\LT\FurnitureShop\FurnitureShop.API\obj\Debug\net10.0\ref\FurnitureSho
 D:\MauTTPM\LT\FurnitureShop\FurnitureShop.API\bin\Debug\net10.0\BCrypt.Net-Next.dll
 D:\MauTTPM\LT\FurnitureShop\FurnitureShop.API\obj\Debug\net10.0\compressed\qi098ftayi-{0}-99fsd53ttf-99fsd53ttf.gz
 D:\MauTTPM\LT\FurnitureShop\FurnitureShop.API\obj\Debug\net10.0\compressed\61o2asvyzx-{0}-ls95qs0b5o-ls95qs0b5o.gz
+D:\MauTTPM\LT\FurnitureShop\FurnitureShop.API\obj\Debug\net10.0\FurnitureShop.API.sourcelink.json
+D:\MauTTPM\LT\FurnitureShop\FurnitureShop.API\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

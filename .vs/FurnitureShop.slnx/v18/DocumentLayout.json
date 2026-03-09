@@ -3,20 +3,84 @@
   "WorkspaceRootPath": "D:\\MauTTPM\\LT\\FurnitureShop\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\patterns\\decorator\\productdecorator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\patterns\\decorator\\productdecorator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\interfaces\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\interfaces\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\models\\entities\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\models\\entities\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\services\\implementation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\services\\implementation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\patterns\\builder\\orderbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\patterns\\builder\\orderbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\patterns\\composite\\categorycomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\patterns\\composite\\categorycomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\patterns\\facade\\checkoutfacade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\patterns\\facade\\checkoutfacade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\patterns\\factory\\productfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\patterns\\factory\\productfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\patterns\\observer\\ordernotifier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\patterns\\observer\\ordernotifier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\patterns\\strategy\\shippingstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\patterns\\strategy\\shippingstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\services\\implementation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\services\\implementation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\dtos\\transitionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\dtos\\transitionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\dtos\\shippingoptionsrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\dtos\\shippingoptionsrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\dtos\\cancelrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\dtos\\cancelrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\patterns\\state\\orderstatemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\patterns\\state\\orderstatemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -25,14 +89,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\dtos\\cancelrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\dtos\\cancelrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
@@ -48,14 +104,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\furnitureshop.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\furnitureshop.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\dtos\\shippingoptionsrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\dtos\\shippingoptionsrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\dtos\\transitionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\dtos\\transitionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\controllers\\categoriescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -82,24 +130,12 @@
       "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\interfaces\\irepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\interfaces\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\interfaces\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\interfaces\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\interfaces\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\models\\entities\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\models\\entities\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\models\\entities\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\models\\entities\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\patterns\\composite\\categorycomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|solutionrelative:furnitureshop.api\\patterns\\composite\\categorycomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2045C58-F30C-C8AC-EA12-89AA94C6547E}|FurnitureShop.API\\FurnitureShop.API.csproj|d:\\mauttpm\\lt\\furnitureshop\\furnitureshop.api\\models\\entities\\shippingmethod.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -117,132 +153,121 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "index.html",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\wwwroot\\index.html",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\wwwroot\\index.html",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\wwwroot\\index.html",
-              "RelativeToolTip": "FurnitureShop.API\\wwwroot\\index.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOwAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-01-20T05:10:23.425Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "app.js",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\wwwroot\\js\\app.js",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\wwwroot\\js\\app.js",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\wwwroot\\js\\app.js",
-              "RelativeToolTip": "FurnitureShop.API\\wwwroot\\js\\app.js",
-              "ViewState": "AgIAADsAAAAAAAAAAAAQwCgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-01-20T05:11:10.303Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "OrdersController.cs",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\OrdersController.cs",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\Controllers\\OrdersController.cs",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\OrdersController.cs",
-              "RelativeToolTip": "FurnitureShop.API\\Controllers\\OrdersController.cs",
-              "ViewState": "AgIAAFEAAAAAAAAAAIA0wF8AAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T05:04:12.46Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Program.cs",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\Program.cs",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Program.cs",
-              "RelativeToolTip": "FurnitureShop.API\\Program.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAAAIUAAABEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T03:32:21.674Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "CancelRequest.cs",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\DTOs\\CancelRequest.cs",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\DTOs\\CancelRequest.cs",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\DTOs\\CancelRequest.cs",
-              "RelativeToolTip": "FurnitureShop.API\\DTOs\\CancelRequest.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T05:06:54.201Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "ProductsController.cs",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\ProductsController.cs",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\Controllers\\ProductsController.cs",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\ProductsController.cs",
-              "RelativeToolTip": "FurnitureShop.API\\Controllers\\ProductsController.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAIA9wBoAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T05:02:33.376Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Implementation.cs",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Services\\Implementation.cs",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\Services\\Implementation.cs",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Services\\Implementation.cs",
-              "RelativeToolTip": "FurnitureShop.API\\Services\\Implementation.cs",
-              "ViewState": "AgIAADkAAAAAAAAAAAAmwKsAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T03:56:42.375Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\appsettings.json",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\appsettings.json",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\appsettings.json",
-              "RelativeToolTip": "FurnitureShop.API\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-01-20T03:58:36.173Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
               "Title": "AuthService.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Services\\AuthService.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Services\\AuthService.cs",
               "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Services\\AuthService.cs",
               "RelativeToolTip": "FurnitureShop.API\\Services\\AuthService.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAmwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAABQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-20T10:38:18.854Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 9,
+              "Title": "CheckoutFacade.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Facade\\CheckoutFacade.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Patterns\\Facade\\CheckoutFacade.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Facade\\CheckoutFacade.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Patterns\\Facade\\CheckoutFacade.cs",
+              "ViewState": "AgIAANMAAAAAAAAAAAAcwOwAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T00:49:00.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Data\\AppDbContext.cs",
               "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Data\\AppDbContext.cs",
               "RelativeToolTip": "FurnitureShop.API\\Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA6AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-20T03:45:22.433Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 3,
+              "Title": "Category.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\Category.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Models\\Entities\\Category.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\Category.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Models\\Entities\\Category.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAuwCcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T03:39:47.279Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IProductRepository.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Interfaces\\IProductRepository.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Interfaces\\IProductRepository.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Interfaces\\IProductRepository.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Interfaces\\IProductRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T04:14:45.772Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ProductFactory.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Factory\\ProductFactory.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Patterns\\Factory\\ProductFactory.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Factory\\ProductFactory.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Patterns\\Factory\\ProductFactory.cs",
+              "ViewState": "AgIAAN4AAAAAAAAAAADwvxEAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T00:52:20.453Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Controllers\\AuthController.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T01:00:16.363Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductDecorator.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Decorator\\ProductDecorator.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Patterns\\Decorator\\ProductDecorator.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Decorator\\ProductDecorator.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Patterns\\Decorator\\ProductDecorator.cs",
+              "ViewState": "AgIAALwAAAAAAAAAAAAtwM8AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T00:48:49.65Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CategoryComponent.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Composite\\CategoryComponent.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Patterns\\Composite\\CategoryComponent.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Composite\\CategoryComponent.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Patterns\\Composite\\CategoryComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T03:48:46.946Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "ShippingOptionsRequest.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\DTOs\\ShippingOptionsRequest.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\DTOs\\ShippingOptionsRequest.cs",
@@ -254,41 +279,91 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "FurnitureShop.API.csproj",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\FurnitureShop.API.csproj",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\FurnitureShop.API.csproj",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\FurnitureShop.API.csproj",
-              "RelativeToolTip": "FurnitureShop.API\\FurnitureShop.API.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-01-20T03:33:01.011Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Microsoft.Common.CurrentVersion.targets",
-              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
-              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
-              "ViewState": "AgIAAPAUAAAAAAAAAAAcwAQVAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
-              "WhenOpened": "2026-01-20T06:06:36.296Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "CategoriesController.cs",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\CategoriesController.cs",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\Controllers\\CategoriesController.cs",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\CategoriesController.cs",
-              "RelativeToolTip": "FurnitureShop.API\\Controllers\\CategoriesController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAFAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "OrderBuilder.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Builder\\OrderBuilder.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Patterns\\Builder\\OrderBuilder.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Builder\\OrderBuilder.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Patterns\\Builder\\OrderBuilder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T05:05:05.213Z"
+              "WhenOpened": "2026-02-03T00:48:22.031Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AuthDtos.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\DTOs\\AuthDtos.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\DTOs\\AuthDtos.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\DTOs\\AuthDtos.cs",
+              "RelativeToolTip": "FurnitureShop.API\\DTOs\\AuthDtos.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T00:58:35.56Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "OrderNotifier.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Observer\\OrderNotifier.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Patterns\\Observer\\OrderNotifier.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Observer\\OrderNotifier.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Patterns\\Observer\\OrderNotifier.cs",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T00:58:57.474Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 13,
+              "Title": "Implementation.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Services\\Implementation.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Services\\Implementation.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Services\\Implementation.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Services\\Implementation.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAKsAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T03:56:42.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ShippingStrategy.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Strategy\\ShippingStrategy.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Patterns\\Strategy\\ShippingStrategy.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Strategy\\ShippingStrategy.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Patterns\\Strategy\\ShippingStrategy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T00:51:26.822Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "CancelRequest.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\DTOs\\CancelRequest.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\DTOs\\CancelRequest.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\DTOs\\CancelRequest.cs",
+              "RelativeToolTip": "FurnitureShop.API\\DTOs\\CancelRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T05:06:54.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "OrderStateManager.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\State\\OrderStateManager.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Patterns\\State\\OrderStateManager.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\State\\OrderStateManager.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Patterns\\State\\OrderStateManager.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAAwKEAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T00:51:41.471Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "TransitionRequest.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\DTOs\\TransitionRequest.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\DTOs\\TransitionRequest.cs",
@@ -300,7 +375,113 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Controllers\\ProductsController.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAnwCQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T05:02:33.376Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Program.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Program.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Program.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Program.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAAIUAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T03:32:21.674Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "OrdersController.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\OrdersController.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Controllers\\OrdersController.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\OrdersController.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Controllers\\OrdersController.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAIA0wF8AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T05:04:12.46Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\appsettings.json",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\appsettings.json",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\appsettings.json",
+              "RelativeToolTip": "FurnitureShop.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-20T03:58:36.173Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "app.js",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\wwwroot\\js\\app.js",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\wwwroot\\js\\app.js",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\wwwroot\\js\\app.js",
+              "RelativeToolTip": "FurnitureShop.API\\wwwroot\\js\\app.js",
+              "ViewState": "AgIAADsAAAAAAAAAAAAQwCgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-20T05:11:10.303Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "index.html",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\wwwroot\\index.html",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\wwwroot\\index.html",
+              "RelativeToolTip": "FurnitureShop.API\\wwwroot\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOwAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-01-20T05:10:23.425Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "FurnitureShop.API.csproj",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\FurnitureShop.API.csproj",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\FurnitureShop.API.csproj",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\FurnitureShop.API.csproj",
+              "RelativeToolTip": "FurnitureShop.API\\FurnitureShop.API.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-20T03:33:01.011Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Microsoft.Common.CurrentVersion.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ViewState": "AgIAAPAUAAAAAAAAAAAcwAQVAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-01-20T06:06:36.296Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "CategoriesController.cs",
+              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\CategoriesController.cs",
+              "RelativeDocumentMoniker": "FurnitureShop.API\\Controllers\\CategoriesController.cs",
+              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Controllers\\CategoriesController.cs",
+              "RelativeToolTip": "FurnitureShop.API\\Controllers\\CategoriesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T05:05:05.213Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
               "Title": "OrderStatusHistory.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\OrderStatusHistory.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Models\\Entities\\OrderStatusHistory.cs",
@@ -312,7 +493,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 29,
               "Title": "ProductImage.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\ProductImage.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Models\\Entities\\ProductImage.cs",
@@ -324,19 +505,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "IProductRepository.cs",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Interfaces\\IProductRepository.cs",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\Interfaces\\IProductRepository.cs",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Interfaces\\IProductRepository.cs",
-              "RelativeToolTip": "FurnitureShop.API\\Interfaces\\IProductRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T04:14:45.772Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 32,
               "Title": "GenericRepository.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Interfaces\\GenericRepository.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Interfaces\\GenericRepository.cs",
@@ -348,7 +517,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 31,
               "Title": "IRepository.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Interfaces\\IRepository.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Interfaces\\IRepository.cs",
@@ -360,7 +529,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 28,
               "Title": "OrderDetail.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\OrderDetail.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Models\\Entities\\OrderDetail.cs",
@@ -372,7 +541,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 30,
               "Title": "Collection.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\Collection.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Models\\Entities\\Collection.cs",
@@ -384,19 +553,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "CategoryComponent.cs",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Composite\\CategoryComponent.cs",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\Patterns\\Composite\\CategoryComponent.cs",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Patterns\\Composite\\CategoryComponent.cs",
-              "RelativeToolTip": "FurnitureShop.API\\Patterns\\Composite\\CategoryComponent.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T03:48:46.946Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 34,
               "Title": "ShippingMethod.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\ShippingMethod.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Models\\Entities\\ShippingMethod.cs",
@@ -408,7 +565,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 33,
               "Title": "Product.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\Product.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Models\\Entities\\Product.cs",
@@ -420,7 +577,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 35,
               "Title": "ProductAttribute.cs",
               "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\ProductAttribute.cs",
               "RelativeDocumentMoniker": "FurnitureShop.API\\Models\\Entities\\ProductAttribute.cs",
@@ -429,18 +586,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-20T03:41:32.993Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Category.cs",
-              "DocumentMoniker": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\Category.cs",
-              "RelativeDocumentMoniker": "FurnitureShop.API\\Models\\Entities\\Category.cs",
-              "ToolTip": "D:\\MauTTPM\\LT\\FurnitureShop\\FurnitureShop.API\\Models\\Entities\\Category.cs",
-              "RelativeToolTip": "FurnitureShop.API\\Models\\Entities\\Category.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAA1AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T03:39:47.279Z"
             }
           ]
         }

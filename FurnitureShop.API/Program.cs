@@ -32,6 +32,9 @@ builder.Services.AddScoped<CategoryService>();
 // AUTHENTICATION SERVICE
 builder.Services.AddScoped<IAuthService, AuthService>();
 
+// CART SERVICE
+builder.Services.AddScoped<ICartService, CartService>();
+
 // FACADE PATTERN: Checkout Service
 builder.Services.AddScoped<CheckoutFacade>();
 

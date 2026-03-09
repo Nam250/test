@@ -1,5 +1,8 @@
 // src/components/ProductCard.jsx
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 
 const ProductCard = ({
     id,
@@ -11,12 +14,43 @@ const ProductCard = ({
     discount,
     isNew
 }) => {
+    const { addToCart } = useCart();
+    const { isAuthenticated } = useAuth();
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState('');
+
     // Format price to VND
     const formatPrice = (value) => {
         return new Intl.NumberFormat('vi-VN', {
             style: 'currency',
             currency: 'VND'
         }).format(value);
+    };
+
+    const handleAddToCart = async () => {
+        if (!isAuthenticated()) {
+            window.location.href = '/login';
+            return;
+        }
+
+        setLoading(true);
+        setMessage('');
+
+        try {
+            const result = await addToCart(id, 1);
+            if (result.success) {
+                setMessage('✓ Đã thêm');
+                setTimeout(() => setMessage(''), 2000);
+            } else {
+                setMessage(result.message || 'Lỗi');
+                setTimeout(() => setMessage(''), 3000);
+            }
+        } catch (error) {
+            setMessage('Có lỗi xảy ra');
+            setTimeout(() => setMessage(''), 3000);
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -57,8 +91,14 @@ const ProductCard = ({
                 </div>
 
                 <div className="product-actions">
-                    <button className="product-action-btn">Thêm vào giỏ</button>
-                    <button className="product-action-btn">Xem thêm</button>
+                    <button
+                        className={`product-action-btn ${loading ? 'loading' : ''} ${message ? 'has-message' : ''}`}
+                        onClick={handleAddToCart}
+                        disabled={loading}
+                    >
+                        {loading ? '...' : message || 'Thêm vào giỏ'}
+                    </button>
+                    <Link to={`/product/${id}`} className="product-action-btn">Xem thêm</Link>
                 </div>
             </div>
         </div>

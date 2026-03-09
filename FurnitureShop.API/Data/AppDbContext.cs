@@ -22,6 +22,8 @@ namespace FurnitureShop.API.Data
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderDetail> OrderDetails { get; set; }
         public DbSet<OrderStatusHistory> OrderStatusHistories { get; set; }
+        public DbSet<ShoppingCart> ShoppingCarts { get; set; }
+        public DbSet<CartItem> CartItems { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -94,6 +96,30 @@ namespace FurnitureShop.API.Data
                 .HasForeignKey(osh => osh.OrderId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            // ShoppingCart - Mỗi user chỉ có 1 giỏ hàng
+            modelBuilder.Entity<ShoppingCart>()
+                .HasOne(sc => sc.User)
+                .WithOne()
+                .HasForeignKey<ShoppingCart>(sc => sc.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<ShoppingCart>()
+                .HasIndex(sc => sc.UserId)
+                .IsUnique();
+
+            // CartItem
+            modelBuilder.Entity<CartItem>()
+                .HasOne(ci => ci.Cart)
+                .WithMany(c => c.Items)
+                .HasForeignKey(ci => ci.CartId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<CartItem>()
+                .HasOne(ci => ci.Product)
+                .WithMany()
+                .HasForeignKey(ci => ci.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             // Indexes for performance
             modelBuilder.Entity<Category>()
                 .HasIndex(c => c.Slug)
@@ -151,15 +177,38 @@ namespace FurnitureShop.API.Data
             );
 
             // Seed Categories (COMPOSITE PATTERN)
+            // Level 1: Rooms/Spaces (Không gian)
+            // Level 2: ProductTypes (Loại sản phẩm)
             var seedDate = new DateTime(2026, 1, 20, 0, 0, 0, DateTimeKind.Utc);
             modelBuilder.Entity<Category>().HasData(
-                new Category { CategoryId = 1, Name = "Phòng Khách", Slug = "phong-khach", DisplayOrder = 1, ImageUrl = "/images/phong-khach.jpg", CreatedAt = seedDate },
-                new Category { CategoryId = 2, Name = "Phòng Ngủ", Slug = "phong-ngu", DisplayOrder = 2, ImageUrl = "/images/phong-ngu.jpg", CreatedAt = seedDate },
-                new Category { CategoryId = 3, Name = "Phòng Ăn", Slug = "phong-an", DisplayOrder = 3, ImageUrl = "/images/phong-an.jpg", CreatedAt = seedDate },
-                new Category { CategoryId = 4, Name = "Sofa", Slug = "sofa", ParentId = 1, DisplayOrder = 1, ImageUrl = "/images/sofa.jpg", CreatedAt = seedDate },
-                new Category { CategoryId = 5, Name = "Bàn Trà", Slug = "ban-tra", ParentId = 1, DisplayOrder = 2, ImageUrl = "/images/ban-nuoc.jpg", CreatedAt = seedDate },
-                new Category { CategoryId = 6, Name = "Giường", Slug = "giuong", ParentId = 2, DisplayOrder = 1, ImageUrl = "/images/giuong.jpg", CreatedAt = seedDate },
-                new Category { CategoryId = 7, Name = "Tủ Quần Áo", Slug = "tu-quan-ao", ParentId = 2, DisplayOrder = 2, ImageUrl = "/images/tu-quan-ao.jpg", CreatedAt = seedDate }
+                // === LEVEL 1: ROOMS ===
+                new Category { CategoryId = 1, Name = "Phòng Khách", Slug = "phong-khach", DisplayOrder = 1, ImageUrl = "/images/categories/phong-khach.jpg", Description = "Nội thất phòng khách sang trọng", CreatedAt = seedDate },
+                new Category { CategoryId = 2, Name = "Phòng Ngủ", Slug = "phong-ngu", DisplayOrder = 2, ImageUrl = "/images/categories/phong-ngu.jpg", Description = "Nội thất phòng ngủ êm ái", CreatedAt = seedDate },
+                new Category { CategoryId = 3, Name = "Phòng Ăn", Slug = "phong-an", DisplayOrder = 3, ImageUrl = "/images/categories/phong-an.jpg", Description = "Nội thất phòng ăn tinh tế", CreatedAt = seedDate },
+                new Category { CategoryId = 10, Name = "Phòng Làm Việc", Slug = "phong-lam-viec", DisplayOrder = 4, ImageUrl = "/images/categories/phong-lam-viec.jpg", Description = "Nội thất văn phòng tại nhà", CreatedAt = seedDate },
+
+                // === LEVEL 2: PRODUCT TYPES (Phòng Khách) ===
+                new Category { CategoryId = 4, Name = "Sofa", Slug = "sofa", ParentId = 1, DisplayOrder = 1, ImageUrl = "/images/categories/sofa.jpg", Description = "Sofa các loại", CreatedAt = seedDate },
+                new Category { CategoryId = 5, Name = "Bàn Trà", Slug = "ban-tra", ParentId = 1, DisplayOrder = 2, ImageUrl = "/images/categories/ban-tra.jpg", Description = "Bàn nước, bàn trà", CreatedAt = seedDate },
+                new Category { CategoryId = 11, Name = "Ghế Thư Giãn", Slug = "ghe-thu-gian", ParentId = 1, DisplayOrder = 3, ImageUrl = "/images/categories/ghe-thu-gian.jpg", Description = "Ghế đọc sách, ghế nghỉ", CreatedAt = seedDate },
+                new Category { CategoryId = 12, Name = "Tủ Tivi", Slug = "tu-tivi", ParentId = 1, DisplayOrder = 4, ImageUrl = "/images/categories/tu-tivi.jpg", Description = "Kệ tivi, tủ tivi", CreatedAt = seedDate },
+                new Category { CategoryId = 13, Name = "Kệ Trang Trí", Slug = "ke-trang-tri", ParentId = 1, DisplayOrder = 5, ImageUrl = "/images/categories/ke-trang-tri.jpg", Description = "Kệ sách, kệ trang trí", CreatedAt = seedDate },
+
+                // === LEVEL 2: PRODUCT TYPES (Phòng Ngủ) ===
+                new Category { CategoryId = 6, Name = "Giường", Slug = "giuong", ParentId = 2, DisplayOrder = 1, ImageUrl = "/images/categories/giuong.jpg", Description = "Giường ngủ các loại", CreatedAt = seedDate },
+                new Category { CategoryId = 7, Name = "Tủ Quần Áo", Slug = "tu-quan-ao", ParentId = 2, DisplayOrder = 2, ImageUrl = "/images/categories/tu-quan-ao.jpg", Description = "Tủ đựng quần áo", CreatedAt = seedDate },
+                new Category { CategoryId = 14, Name = "Bàn Trang Điểm", Slug = "ban-trang-diem", ParentId = 2, DisplayOrder = 3, ImageUrl = "/images/categories/ban-trang-diem.jpg", Description = "Bàn phấn, gương", CreatedAt = seedDate },
+                new Category { CategoryId = 15, Name = "Tủ Đầu Giường", Slug = "tu-dau-giuong", ParentId = 2, DisplayOrder = 4, ImageUrl = "/images/categories/tu-dau-giuong.jpg", Description = "Tab đầu giường", CreatedAt = seedDate },
+
+                // === LEVEL 2: PRODUCT TYPES (Phòng Ăn) ===
+                new Category { CategoryId = 16, Name = "Bàn Ăn", Slug = "ban-an", ParentId = 3, DisplayOrder = 1, ImageUrl = "/images/categories/ban-an.jpg", Description = "Bàn ăn các loại", CreatedAt = seedDate },
+                new Category { CategoryId = 17, Name = "Ghế Ăn", Slug = "ghe-an", ParentId = 3, DisplayOrder = 2, ImageUrl = "/images/categories/ghe-an.jpg", Description = "Ghế ăn, ghế bar", CreatedAt = seedDate },
+                new Category { CategoryId = 18, Name = "Tủ Rượu", Slug = "tu-ruou", ParentId = 3, DisplayOrder = 3, ImageUrl = "/images/categories/tu-ruou.jpg", Description = "Tủ rượu, tủ bày đồ", CreatedAt = seedDate },
+
+                // === LEVEL 2: PRODUCT TYPES (Phòng Làm Việc) ===
+                new Category { CategoryId = 19, Name = "Bàn Làm Việc", Slug = "ban-lam-viec", ParentId = 10, DisplayOrder = 1, ImageUrl = "/images/categories/ban-lam-viec.jpg", Description = "Bàn văn phòng, bàn máy tính", CreatedAt = seedDate },
+                new Category { CategoryId = 20, Name = "Ghế Văn Phòng", Slug = "ghe-van-phong", ParentId = 10, DisplayOrder = 2, ImageUrl = "/images/categories/ghe-van-phong.jpg", Description = "Ghế xoay, ghế công thái học", CreatedAt = seedDate },
+                new Category { CategoryId = 21, Name = "Tủ Hồ Sơ", Slug = "tu-ho-so", ParentId = 10, DisplayOrder = 3, ImageUrl = "/images/categories/tu-ho-so.jpg", Description = "Tủ đựng tài liệu", CreatedAt = seedDate }
             );
 
             // Seed Shipping Methods (STRATEGY PATTERN)
@@ -312,11 +361,11 @@ namespace FurnitureShop.API.Data
 
             // Seed Product Images
             modelBuilder.Entity<ProductImage>().HasData(
-                new ProductImage { ImageId = 1, ProductId = 1, ImageUrl = "/images/sofa-da-cao-cap-luxury.jpg", IsPrimary = true, CreatedAt = productSeedDate },
-                new ProductImage { ImageId = 2, ProductId = 2, ImageUrl = "/images/sofa-ni-scandinavian.jpg", IsPrimary = true, CreatedAt = productSeedDate },
-                new ProductImage { ImageId = 3, ProductId = 3, ImageUrl = "/images/ban-tra-go-oc-cho.jpg", IsPrimary = true, CreatedAt = productSeedDate },
-                new ProductImage { ImageId = 4, ProductId = 4, ImageUrl = "/images/giuong-ngu-nem-boc-vai.jpg", IsPrimary = true, CreatedAt = productSeedDate },
-                new ProductImage { ImageId = 5, ProductId = 5, ImageUrl = "/images/tu-quan-ao-4-canh.jpg", IsPrimary = true, CreatedAt = productSeedDate }
+                new ProductImage { ImageId = 1, ProductId = 1, ImageUrl = "/images/products/sofa-da-cao-cap-luxury.jpg", IsPrimary = true, CreatedAt = productSeedDate },
+                new ProductImage { ImageId = 2, ProductId = 2, ImageUrl = "/images/products/sofa-ni-scandinavian.jpg", IsPrimary = true, CreatedAt = productSeedDate },
+                new ProductImage { ImageId = 3, ProductId = 3, ImageUrl = "/images/products/ban-tra-go-oc-cho.jpg", IsPrimary = true, CreatedAt = productSeedDate },
+                new ProductImage { ImageId = 4, ProductId = 4, ImageUrl = "/images/products/giuong-ngu-nem-boc-vai.jpg", IsPrimary = true, CreatedAt = productSeedDate },
+                new ProductImage { ImageId = 5, ProductId = 5, ImageUrl = "/images/products/tu-quan-ao-4-canh.jpg", IsPrimary = true, CreatedAt = productSeedDate }
             );
 
             // Seed Product Attributes

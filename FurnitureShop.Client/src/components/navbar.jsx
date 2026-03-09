@@ -1,8 +1,19 @@
 // src/components/Navbar.jsx
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 
 const Navbar = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { user, isAuthenticated, isAdmin, logout } = useAuth();
+    const { cartCount } = useCart();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        window.location.href = '/';
+    };
 
     return (
         <nav className="navbar">
@@ -15,8 +26,18 @@ const Navbar = () => {
                         <a href="/khuyen-mai">Khuyến mãi</a>
                     </div>
                     <div className="navbar-top-right">
-                        <a href="/he-thong-cua-hang">🏪 Hệ thống cửa hàng</a>
-                        <a href="/login">👤 Đăng nhập</a>
+                        {isAuthenticated() ? (
+                            <>
+                                {isAdmin() && (
+                                    <Link to="/admin/dashboard" className="admin-link">⚙️ Quản trị</Link>
+                                )}
+                                <Link to="/my-orders" style={{ color: 'inherit', textDecoration: 'none' }}>📦 Đơn hàng</Link>
+                                <Link to="/profile" className="user-greeting">👤 {user?.fullName || user?.username}</Link>
+                                <button onClick={handleLogout} className="logout-btn-nav">Đăng xuất</button>
+                            </>
+                        ) : (
+                            <Link to="/login">👤 Đăng nhập</Link>
+                        )}
                     </div>
                 </div>
             </div>
@@ -40,9 +61,9 @@ const Navbar = () => {
                     </div>
 
                     {/* Logo */}
-                    <a href="/" className="navbar-logo">
+                    <Link to="/" className="navbar-logo">
                         Furniture<span>Shop</span>
-                    </a>
+                    </Link>
 
                     {/* Menu Right */}
                     <div className="navbar-menu">
@@ -55,7 +76,12 @@ const Navbar = () => {
                     <div className="navbar-icons">
                         <span className="navbar-icon" title="Tìm kiếm">🔍</span>
                         <span className="navbar-icon" title="Yêu thích">♡</span>
-                        <span className="navbar-icon" title="Giỏ hàng">🛒</span>
+                        <Link to="/cart" className="navbar-icon cart-icon" title="Giỏ hàng">
+                            🛒
+                            {cartCount > 0 && (
+                                <span className="cart-badge">{cartCount > 99 ? '99+' : cartCount}</span>
+                            )}
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -69,6 +95,10 @@ const Navbar = () => {
                     <a href="/phong-an">Phòng ăn</a>
                     <a href="/trang-tri">Trang trí</a>
                     <a href="/bo-suu-tap">Bộ sưu tập</a>
+                    <Link to="/cart">🛒 Giỏ hàng ({cartCount})</Link>
+                    {isAuthenticated() && isAdmin() && (
+                        <Link to="/admin/dashboard">⚙️ Quản trị</Link>
+                    )}
                 </div>
             )}
         </nav>

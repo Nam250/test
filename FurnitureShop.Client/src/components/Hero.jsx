@@ -7,7 +7,7 @@ const Hero = ({
     description = "Khám phá những thiết kế nội thất tinh tế, mang đến sự sang trọng và tiện nghi cho ngôi nhà của bạn.",
     buttonText = "Khám phá ngay",
     buttonLink = "/san-pham",
-    imageUrl = "https://images.unsplash.com/photo-1616486338812-3dadae4b4f9d?auto=format&fit=crop&w=1920&q=80"
+    imageUrl = "https://hoaphatmiennam.vn/wp-content/uploads/2020/10/anh-noi-that-dep-17.jpg"
 }) => {
     return (
         <section className="hero">

@@ -1,7 +1,11 @@
-﻿using FurnitureShop.API.DTOs;
+﻿using FurnitureShop.API.Data;
+using FurnitureShop.API.DTOs;
+using FurnitureShop.API.Models;
 using FurnitureShop.API.Patterns.Facade;
+using FurnitureShop.API.Patterns.Singleton;
 using FurnitureShop.API.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace FurnitureShop.API.Controllers
 {
@@ -11,11 +15,75 @@ namespace FurnitureShop.API.Controllers
     {
         private readonly OrderService _orderService;
         private readonly CheckoutFacade _checkoutFacade;
+        private readonly AppDbContext _context;
+        // SINGLETON PATTERN: Sử dụng Logger Service duy nhất
+        private readonly ILoggerService _logger = LoggerService.Instance;
 
-        public OrdersController(OrderService orderService, CheckoutFacade checkoutFacade)
+        public OrdersController(OrderService orderService, CheckoutFacade checkoutFacade, AppDbContext context)
         {
             _orderService = orderService;
             _checkoutFacade = checkoutFacade;
+            _context = context;
+            _logger.LogInfo($"OrdersController initialized. Logger Instance ID: {LoggerService.Instance.InstanceId}");
+        }
+
+        // GET: api/orders - Get all orders with pagination (for admin)
+        [HttpGet]
+        public async Task<IActionResult> GetOrders(
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10,
+            [FromQuery] int? status = null)
+        {
+            var query = _context.Orders
+                .Include(o => o.User)
+                .Include(o => o.OrderDetails)
+                .AsQueryable();
+
+            if (status.HasValue)
+            {
+                query = query.Where(o => (int)o.Status == status.Value);
+            }
+
+            var totalCount = await query.CountAsync();
+            var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+            var orders = await query
+                .OrderByDescending(o => o.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(o => new
+                {
+                    o.OrderId,
+                    o.OrderNumber,
+                    o.UserId,
+                    UserName = o.User.FullName,
+                    o.Status,
+                    o.ShippingFullName,
+                    o.ShippingPhone,
+                    o.ShippingAddress,
+                    o.ShippingCity,
+                    o.ShippingDistrict,
+                    o.ShippingWard,
+                    o.SubTotal,
+                    o.ShippingFee,
+                    o.TotalAmount,
+                    o.PaymentMethod,
+                    o.IsPaid,
+                    o.PaidAt,
+                    o.Notes,
+                    o.CreatedAt,
+                    ItemCount = o.OrderDetails.Count
+                })
+                .ToListAsync();
+
+            return Ok(new
+            {
+                data = orders,
+                page,
+                pageSize,
+                totalCount,
+                totalPages
+            });
         }
 
         // POST: api/orders/checkout
@@ -102,6 +170,23 @@ namespace FurnitureShop.API.Controllers
                 request.ShippingInfo);
 
             return Ok(options);
+        }
+
+        // PATCH: api/orders/5/mark-paid - Mark order as paid
+        [HttpPatch("{id}/mark-paid")]
+        public async Task<IActionResult> MarkAsPaid(int id)
+        {
+            var order = await _context.Orders.FindAsync(id);
+            if (order == null)
+                return NotFound(new { message = "Không tìm thấy đơn hàng" });
+
+            order.IsPaid = true;
+            order.PaidAt = DateTime.UtcNow;
+            order.UpdatedAt = DateTime.UtcNow;
+
+            await _context.SaveChangesAsync();
+
+            return Ok(new { success = true, message = "Đã cập nhật trạng thái thanh toán" });
         }
     }
 }
