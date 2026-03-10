@@ -1303,6 +1303,37 @@
         }
       }
     },
+    "/api/Orders/price-breakdown": {
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceCalculationRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceCalculationRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceCalculationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Orders/{id}/mark-paid": {
       "patch": {
         "tags": [
@@ -2224,6 +2255,37 @@
               "format": "int32"
             },
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PriceCalculationRequest": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItemDto"
+            },
+            "nullable": true
+          },
+          "discountPercent": {
+            "type": "number",
+            "format": "double"
+          },
+          "discountLabel": {
+            "type": "string",
+            "nullable": true
+          },
+          "applyTax": {
+            "type": "boolean"
+          },
+          "taxPercent": {
+            "type": "number",
+            "format": "double"
+          },
+          "shippingInfo": {
+            "$ref": "#/components/schemas/ShippingInfoDto"
           }
         },
         "additionalProperties": false

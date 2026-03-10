@@ -172,6 +172,15 @@ namespace FurnitureShop.API.Controllers
             return Ok(options);
         }
 
+        // POST: api/orders/price-breakdown
+        // FACADE PATTERN: Tính chi tiết giá (thuế, giảm giá, phí ship)
+        [HttpPost("price-breakdown")]
+        public async Task<IActionResult> GetPriceBreakdown([FromBody] PriceCalculationRequest request)
+        {
+            var breakdown = await _checkoutFacade.CalculatePriceBreakdownAsync(request);
+            return Ok(breakdown);
+        }
+
         // PATCH: api/orders/5/mark-paid - Mark order as paid
         [HttpPatch("{id}/mark-paid")]
         public async Task<IActionResult> MarkAsPaid(int id)

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FurnitureShop.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e484ca85db9c36fca9e4ce9935f3daffa5c0878f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1ccd246528d59917bb9b8789e1f6c3ecd3033cb1")]
 [assembly: System.Reflection.AssemblyProductAttribute("FurnitureShop.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FurnitureShop.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

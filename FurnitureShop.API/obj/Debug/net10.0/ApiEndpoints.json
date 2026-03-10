@@ -737,6 +737,22 @@
   },
   {
     "ContainingType": "FurnitureShop.API.Controllers.OrdersController",
+    "Method": "GetPriceBreakdown",
+    "RelativePath": "api/Orders/price-breakdown",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "FurnitureShop.API.Patterns.Facade.PriceCalculationRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "FurnitureShop.API.Controllers.OrdersController",
     "Method": "GetShippingOptions",
     "RelativePath": "api/Orders/shipping-options",
     "HttpMethod": "POST",

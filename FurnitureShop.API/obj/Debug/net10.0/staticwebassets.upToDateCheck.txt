@@ -14,5 +14,5 @@ wwwroot\images\products\sofa-ni-scandinavian.jpg
 wwwroot\images\products\tu-quan-ao-4-canh.jpg
 wwwroot\index.html
 wwwroot\js\app.js
-D:\MauTTPM\LT\FurnitureShop\FurnitureShop.API\wwwroot\index.html
 D:\MauTTPM\LT\FurnitureShop\FurnitureShop.API\wwwroot\js\app.js
+D:\MauTTPM\LT\FurnitureShop\FurnitureShop.API\wwwroot\index.html

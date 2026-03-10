@@ -286,6 +286,9 @@ namespace FurnitureShop.API.Patterns.Facade
 
         private async Task LoadShippingStrategiesAsync()
         {
+            // Fix: xóa strategies cũ trước khi thêm mới, tránh accumulate qua nhiều lần gọi
+            _shippingCalculator.Clear();
+
             var methods = await _context.ShippingMethods
                 .Where(sm => sm.IsActive)
                 .ToListAsync();

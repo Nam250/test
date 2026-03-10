@@ -114,9 +114,23 @@ export const apiService = {
         return response.json();
     },
 
-    async getShippingOptions() {
-        const response = await fetch(`${API_BASE_URL}/orders/shipping-options`);
-        if (!response.ok) return { success: false, data: [] };
+    async getShippingOptions(data) {
+        const response = await fetch(`${API_BASE_URL}/orders/shipping-options`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (!response.ok) return [];
+        return response.json();
+    },
+
+    async getPriceBreakdown(data) {
+        const response = await fetch(`${API_BASE_URL}/orders/price-breakdown`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (!response.ok) return null;
         return response.json();
     },
 

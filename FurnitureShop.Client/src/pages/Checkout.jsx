@@ -144,6 +144,27 @@ function StepSummary({ cart, coupon, setCoupon, couponInput, setCouponInput, cou
 }
 
 // ─────────────────────────────────────────────
+//  Shipping Form Field (standalone to prevent remount on re-render)
+// ─────────────────────────────────────────────
+function ShippingField({ id, label, required, placeholder, value, onChange, error }) {
+    return (
+        <div className="co-field">
+            <label htmlFor={id} className="co-label">
+                {label}{required && <span className="co-required"> *</span>}
+            </label>
+            <input
+                id={id}
+                className={`co-input ${error ? 'co-input-err' : ''}`}
+                placeholder={placeholder}
+                value={value}
+                onChange={onChange}
+            />
+            {error && <span className="co-err-msg">{error}</span>}
+        </div>
+    );
+}
+
+// ─────────────────────────────────────────────
 //  STEP 2 – Shipping Address
 // ─────────────────────────────────────────────
 function StepShipping({ shippingInfo, setShippingInfo, onNext, onBack }) {
@@ -167,22 +188,6 @@ function StepShipping({ shippingInfo, setShippingInfo, onNext, onBack }) {
         if (validate()) onNext();
     };
 
-    const Field = ({ id, label, required, placeholder }) => (
-        <div className="co-field">
-            <label htmlFor={id} className="co-label">
-                {label}{required && <span className="co-required"> *</span>}
-            </label>
-            <input
-                id={id}
-                className={`co-input ${errors[id] ? 'co-input-err' : ''}`}
-                placeholder={placeholder}
-                value={shippingInfo[id]}
-                onChange={handle(id)}
-            />
-            {errors[id] && <span className="co-err-msg">{errors[id]}</span>}
-        </div>
-    );
-
     return (
         <div className="checkout-panel">
             <h2 className="checkout-panel-title">Thông tin giao hàng</h2>
@@ -191,14 +196,14 @@ function StepShipping({ shippingInfo, setShippingInfo, onNext, onBack }) {
             </p>
 
             <div className="co-form-grid">
-                <Field id="fullName" label="Họ và tên" required placeholder="Nguyễn Văn A" />
-                <Field id="phone" label="Số điện thoại" required placeholder="0901234567" />
+                <ShippingField id="fullName" label="Họ và tên" required placeholder="Nguyễn Văn A" value={shippingInfo.fullName} onChange={handle('fullName')} error={errors.fullName} />
+                <ShippingField id="phone" label="Số điện thoại" required placeholder="0901234567" value={shippingInfo.phone} onChange={handle('phone')} error={errors.phone} />
             </div>
-            <Field id="address" label="Địa chỉ (số nhà, tên đường, phường/xã)" required placeholder="123 Đường Lê Lợi, Phường Bến Nghé" />
+            <ShippingField id="address" label="Địa chỉ (số nhà, tên đường, phường/xã)" required placeholder="123 Đường Lê Lợi, Phường Bến Nghé" value={shippingInfo.address} onChange={handle('address')} error={errors.address} />
             <div className="co-form-grid">
-                <Field id="city" label="Tỉnh / Thành phố" required placeholder="TP. Hồ Chí Minh" />
-                <Field id="district" label="Quận / Huyện" placeholder="Quận 1" />
-                <Field id="ward" label="Phường / Xã" placeholder="Phường Bến Nghé" />
+                <ShippingField id="city" label="Tỉnh / Thành phố" required placeholder="TP. Hồ Chí Minh" value={shippingInfo.city} onChange={handle('city')} error={errors.city} />
+                <ShippingField id="district" label="Quận / Huyện" placeholder="Quận 1" value={shippingInfo.district} onChange={handle('district')} />
+                <ShippingField id="ward" label="Phường / Xã" placeholder="Phường Bến Nghé" value={shippingInfo.ward} onChange={handle('ward')} />
             </div>
             <div className="co-field">
                 <label className="co-label">Ghi chú đơn hàng</label>
@@ -223,12 +228,15 @@ function StepShipping({ shippingInfo, setShippingInfo, onNext, onBack }) {
 //  STEP 3 – Confirmation & Payment
 // ─────────────────────────────────────────────
 function StepConfirm({ cart, shippingInfo, coupon, paymentMethod, setPaymentMethod,
-    paymentMethods, shippingFee, submitting, submitError, onSubmit, onBack }) {
+    paymentMethods, shippingFee, shippingOptions, selectedShippingOption, onShippingSelect,
+    shippingOptionsLoading, submitting, submitError, onSubmit, onBack, priceBreakdown }) {
 
     const items = cart?.items ?? [];
     const subTotal = cart?.totalAmount ?? 0;
     const discount = coupon ? Math.round(subTotal * (coupon.discountPercent / 100)) : 0;
-    const total = subTotal - discount + (shippingFee ?? 0);
+    // Thuế VAT lấy từ kết quả CalculatePriceBreakdownAsync (FACADE PATTERN)
+    const taxAmount = priceBreakdown?.totalTax ?? 0;
+    const total = subTotal - discount + taxAmount + (shippingFee ?? 0);
 
     return (
         <div className="checkout-panel">
@@ -270,6 +278,34 @@ function StepConfirm({ cart, shippingInfo, coupon, paymentMethod, setPaymentMeth
 
             <div className="co-divider" />
 
+            {/* Shipping options */}
+            <div className="co-section-title">Phương thức vận chuyển</div>
+            {shippingOptionsLoading ? (
+                <p className="co-loading-text">Đang tính phí vận chuyển...</p>
+            ) : (
+                <div className="co-payment-methods">
+                    {shippingOptions.map((option, i) => (
+                        <label key={i} className={`co-payment-option ${selectedShippingOption?.name === option.name ? 'selected' : ''}`}>
+                            <input
+                                type="radio"
+                                name="shippingOption"
+                                checked={selectedShippingOption?.name === option.name}
+                                onChange={() => onShippingSelect(option)}
+                            />
+                            <span className="co-pm-icon">🚚</span>
+                            <div className="co-pm-info">
+                                <div className="co-pm-name">{option.name}</div>
+                                <div className="co-pm-desc">
+                                    {option.fee > 0 ? fmt(option.fee) : 'Miễn phí'} — Dự kiến {option.estimatedDays} ngày
+                                </div>
+                            </div>
+                        </label>
+                    ))}
+                </div>
+            )}
+
+            <div className="co-divider" />
+
             {/* Price breakdown */}
             <div className="co-section-title">Chi tiết giá</div>
             <div className="co-price-rows">
@@ -281,6 +317,12 @@ function StepConfirm({ cart, shippingInfo, coupon, paymentMethod, setPaymentMeth
                     <div className="co-price-row co-discount">
                         <span>Giảm giá ({coupon.code} – {coupon.discountPercent}%)</span>
                         <span className="co-price-val">- {fmt(discount)}</span>
+                    </div>
+                )}
+                {taxAmount > 0 && (
+                    <div className="co-price-row co-tax">
+                        <span>Thuế VAT (10%)</span>
+                        <span className="co-price-val">+ {fmt(taxAmount)}</span>
                     </div>
                 )}
                 <div className="co-price-row">
@@ -423,7 +465,11 @@ export default function Checkout() {
 
     const [paymentMethods, setPaymentMethods] = useState([]);
     const [paymentMethod, setPaymentMethod] = useState('');
-    const [shippingFee] = useState(0);   // set to 0; real calculation done on backend
+    const [shippingFee, setShippingFee] = useState(0);
+    const [shippingOptions, setShippingOptions] = useState([]);
+    const [selectedShippingOption, setSelectedShippingOption] = useState(null);
+    const [shippingOptionsLoading, setShippingOptionsLoading] = useState(false);
+    const [priceBreakdown, setPriceBreakdown] = useState(null);
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState('');
     const [orderNumber, setOrderNumber] = useState(null);
@@ -444,6 +490,65 @@ export default function Checkout() {
                 });
         }
     }, [step, paymentMethods.length]);
+
+    // Load shipping options when reaching step 2
+    useEffect(() => {
+        if (step === 2 && cart?.items?.length) {
+            setShippingOptionsLoading(true);
+            apiService.getShippingOptions({
+                productIds: cart.items.map(item => item.productId),
+                shippingInfo: {
+                    fullName: shippingInfo.fullName,
+                    phone: shippingInfo.phone,
+                    address: shippingInfo.address,
+                    city: shippingInfo.city,
+                    district: shippingInfo.district,
+                    ward: shippingInfo.ward,
+                }
+            })
+            .then(options => {
+                if (Array.isArray(options) && options.length > 0) {
+                    setShippingOptions(options);
+                    setSelectedShippingOption(options[0]);
+                    setShippingFee(options[0].fee);
+                } else {
+                    const fallback = [{ name: 'Giao hàng tiêu chuẩn', fee: 0, estimatedDays: 3 }];
+                    setShippingOptions(fallback);
+                    setSelectedShippingOption(fallback[0]);
+                    setShippingFee(0);
+                }
+            })
+            .catch(() => {
+                const fallback = [{ name: 'Giao hàng tiêu chuẩn', fee: 0, estimatedDays: 3 }];
+                setShippingOptions(fallback);
+                setSelectedShippingOption(fallback[0]);
+                setShippingFee(0);
+            })
+            .finally(() => setShippingOptionsLoading(false));
+        }
+    }, [step]);
+
+    // Gọi CalculatePriceBreakdownAsync (FACADE PATTERN) khi đến bước xác nhận để lấy thuế và chi tiết giá
+    useEffect(() => {
+        if (step === 2 && cart?.items?.length) {
+            apiService.getPriceBreakdown({
+                items: cart.items.map(item => ({
+                    productId: item.productId,
+                    quantity: item.quantity,
+                    selectedAttributeIds: [],
+                })),
+                discountPercent: coupon?.discountPercent ?? 0,
+                discountLabel: coupon?.code ?? null,
+                applyTax: true,
+                taxPercent: 10,
+                shippingInfo: null, // Phí ship xử lý riêng qua getShippingOptions
+            })
+            .then(breakdown => {
+                if (breakdown) setPriceBreakdown(breakdown);
+            })
+            .catch(() => {}); // Fallback: hiển thị không có thuế
+        }
+    }, [step]);
 
     // Guard – must be logged in
     if (!isAuthenticated()) {
@@ -523,6 +628,12 @@ export default function Checkout() {
         } finally {
             setCouponLoading(false);
         }
+    };
+
+    // ── Select shipping option ──
+    const handleShippingSelect = (option) => {
+        setSelectedShippingOption(option);
+        setShippingFee(option.fee);
     };
 
     // ── Submit order ──
@@ -606,10 +717,15 @@ export default function Checkout() {
                             setPaymentMethod={setPaymentMethod}
                             paymentMethods={paymentMethods}
                             shippingFee={shippingFee}
+                            shippingOptions={shippingOptions}
+                            selectedShippingOption={selectedShippingOption}
+                            onShippingSelect={handleShippingSelect}
+                            shippingOptionsLoading={shippingOptionsLoading}
                             submitting={submitting}
                             submitError={submitError}
                             onSubmit={handleSubmit}
                             onBack={() => setStep(1)}
+                            priceBreakdown={priceBreakdown}
                         />
                     )}
 

@@ -186,6 +186,12 @@ namespace FurnitureShop.API.Patterns.Strategy
             _strategies.Add(strategy);
         }
 
+        // Xóa tất cả strategies đã đăng ký (dùng trước khi load lại từ DB)
+        public void Clear()
+        {
+            _strategies.Clear();
+        }
+
         public (decimal fee, IShippingStrategy? strategy) CalculateBestShippingFee(ShippingContext context)
         {
             // Tìm strategy phù hợp nhất (ưu tiên local > regional > national)
