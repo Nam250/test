@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.002.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FurnitureShop.API", "FurnitureShop.API.csproj", "{3361CF80-98AB-49B9-BF97-0A9862D92067}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3361CF80-98AB-49B9-BF97-0A9862D92067}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3361CF80-98AB-49B9-BF97-0A9862D92067}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3361CF80-98AB-49B9-BF97-0A9862D92067}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3361CF80-98AB-49B9-BF97-0A9862D92067}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1CD94D66-9C95-41CA-8642-2E34F6408FFA}
+	EndGlobalSection
+EndGlobal
