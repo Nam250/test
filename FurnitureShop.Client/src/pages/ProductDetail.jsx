@@ -21,6 +21,8 @@ const ProductDetail = () => {
     const [activeTab, setActiveTab] = useState('description');
     const [addingToCart, setAddingToCart] = useState(false);
     const [cartMessage, setCartMessage] = useState('');
+    const [isZoomed, setIsZoomed] = useState(false);
+    const [zoomPosition, setZoomPosition] = useState({ x: 0, y: 0 });
 
     const { addToCart } = useCart();
     const { isAuthenticated } = useAuth();
@@ -31,6 +33,26 @@ const ProductDetail = () => {
             style: 'currency',
             currency: 'VND'
         }).format(value);
+    };
+
+    // Handle mouse move for zoom effect
+    const handleMouseMove = (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        setZoomPosition({ x, y });
+    };
+
+    // Handle image click for zoom
+    const handleImageClick = () => {
+        setIsZoomed(!isZoomed);
+    };
+
+    // Close zoom on background click
+    const handleZoomBackgroundClick = (e) => {
+        if (e.target === e.currentTarget) {
+            setIsZoomed(false);
+        }
     };
 
     useEffect(() => {
@@ -159,14 +181,54 @@ const ProductDetail = () => {
                         {/* Image Gallery */}
                         <div className="product-gallery">
                             <div className="gallery-main">
-                                <img
-                                    src={images[selectedImage]}
-                                    alt={product.name}
-                                    className="gallery-main-image"
-                                />
+                                <div
+                                    className="gallery-main-image-container"
+                                    onMouseMove={handleMouseMove}
+                                    onMouseEnter={() => setIsZoomed(true)}
+                                    onMouseLeave={() => setIsZoomed(false)}
+                                    onClick={handleImageClick}
+                                    style={{ position: 'relative', cursor: 'zoom-in' }}
+                                >
+                                    <img
+                                        src={images[selectedImage]}
+                                        alt={product.name}
+                                        className="gallery-main-image"
+                                        style={{ width: '100%', height: 'auto', display: 'block' }}
+                                    />
+                                    
+                                    {/* Zoom overlay */}
+                                    <div
+                                        className="zoom-overlay"
+                                        style={{
+                                            position: 'absolute',
+                                            top: 0,
+                                            left: 0,
+                                            width: '100%',
+                                            height: '100%',
+                                            backgroundImage: `url(${images[selectedImage]})`,
+                                            backgroundPosition: `${zoomPosition.x}% ${zoomPosition.y}%`,
+                                            backgroundSize: '200%',
+                                            backgroundRepeat: 'no-repeat',
+                                            opacity: isZoomed ? 1 : 0,
+                                            transition: 'opacity 0.2s ease',
+                                            pointerEvents: 'none',
+                                            border: '1px solid #ddd',
+                                            borderRadius: '8px'
+                                        }}
+                                    />
+                                </div>
                                 {discountPercent && (
                                     <span className="product-badge-large">-{discountPercent}%</span>
                                 )}
+                                <div style={{ 
+                                    marginTop: '1rem', 
+                                    fontSize: '0.9rem', 
+                                    color: '#666',
+                                    textAlign: 'center',
+                                    fontStyle: 'italic'
+                                }}>
+                                    💡 Di chuột để zoom, click để phóng to
+                                </div>
                             </div>
                             {images.length > 1 && (
                                 <div className="gallery-thumbnails">
@@ -175,8 +237,24 @@ const ProductDetail = () => {
                                             key={index}
                                             className={`gallery-thumbnail ${index === selectedImage ? 'active' : ''}`}
                                             onClick={() => setSelectedImage(index)}
+                                            style={{
+                                                border: index === selectedImage ? '2px solid #c8102e' : '2px solid #ddd',
+                                                borderRadius: '8px',
+                                                overflow: 'hidden',
+                                                cursor: 'pointer',
+                                                transition: 'all 0.3s ease'
+                                            }}
                                         >
-                                            <img src={img} alt={`${product.name} ${index + 1}`} />
+                                            <img 
+                                                src={img} 
+                                                alt={`${product.name} ${index + 1}`}
+                                                style={{ 
+                                                    width: '80px', 
+                                                    height: '80px', 
+                                                    objectFit: 'cover',
+                                                    display: 'block'
+                                                }}
+                                            />
                                         </button>
                                     ))}
                                 </div>
@@ -382,6 +460,109 @@ const ProductDetail = () => {
                         </div>
                     </div>
                 </section>
+            )}
+
+            {/* Fullscreen Zoom Modal */}
+            {isZoomed && (
+                <div 
+                    className="zoom-modal"
+                    onClick={handleZoomBackgroundClick}
+                    style={{
+                        position: 'fixed',
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                        zIndex: 9999,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'zoom-out'
+                    }}
+                >
+                    <button
+                        onClick={() => setIsZoomed(false)}
+                        style={{
+                            position: 'absolute',
+                            top: '2rem',
+                            right: '2rem',
+                            backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '50%',
+                            width: '50px',
+                            height: '50px',
+                            fontSize: '1.5rem',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            transition: 'background 0.3s ease'
+                        }}
+                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.3)'}
+                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.2)'}
+                    >
+                        ×
+                    </button>
+                    
+                    <img
+                        src={images[selectedImage]}
+                        alt={product.name}
+                        style={{
+                            maxWidth: '90vw',
+                            maxHeight: '90vh',
+                            objectFit: 'contain',
+                            borderRadius: '8px',
+                            boxShadow: '0 10px 50px rgba(0, 0, 0, 0.5)'
+                        }}
+                    />
+                    
+                    {/* Image navigation */}
+                    {images.length > 1 && (
+                        <div style={{ 
+                            position: 'absolute', 
+                            bottom: '2rem', 
+                            left: '50%', 
+                            transform: 'translateX(-50%)',
+                            display: 'flex',
+                            gap: '1rem',
+                            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+                            padding: '1rem',
+                            borderRadius: '8px'
+                        }}>
+                            {images.map((_, index) => (
+                                <button
+                                    key={index}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        setSelectedImage(index);
+                                    }}
+                                    style={{
+                                        width: '12px',
+                                        height: '12px',
+                                        borderRadius: '50%',
+                                        border: 'none',
+                                        backgroundColor: index === selectedImage ? 'white' : 'rgba(255, 255, 255, 0.5)',
+                                        cursor: 'pointer',
+                                        transition: 'background 0.3s ease'
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    )}
+                    
+                    <div style={{ 
+                        position: 'absolute', 
+                        bottom: '2rem', 
+                        right: '2rem', 
+                        color: 'white',
+                        fontSize: '0.9rem',
+                        opacity: 0.8
+                    }}>
+                        {selectedImage + 1} / {images.length}
+                    </div>
+                </div>
             )}
 
             <Footer />

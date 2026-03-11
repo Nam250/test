@@ -55,9 +55,12 @@ const Navbar = () => {
 
                     {/* Menu Left */}
                     <div className="navbar-menu">
-                        <a href="/san-pham-moi">Sản phẩm mới</a>
+                        <a href="/san-pham">Sản phẩm</a>
                         <a href="/phong-khach">Phòng khách</a>
                         <a href="/phong-ngu">Phòng ngủ</a>
+                        <a href="/phong-an">Phòng ăn</a>
+                        <a href="/trang-tri">Trang trí</a>
+                        <a href="/bo-suu-tap">Bộ sưu tập</a>
                     </div>
 
                     {/* Logo */}
@@ -67,19 +70,105 @@ const Navbar = () => {
 
                     {/* Menu Right */}
                     <div className="navbar-menu">
-                        <a href="/phong-an">Phòng ăn</a>
-                        <a href="/trang-tri">Trang trí</a>
-                        <a href="/bo-suu-tap">Bộ sưu tập</a>
+                        {/* Empty space for balance */}
                     </div>
 
                     {/* Icons */}
                     <div className="navbar-icons">
-                        <span className="navbar-icon" title="Tìm kiếm">🔍</span>
-                        <span className="navbar-icon" title="Yêu thích">♡</span>
-                        <Link to="/cart" className="navbar-icon cart-icon" title="Giỏ hàng">
+                        <Link 
+                            to="/search"
+                            className="navbar-icon search-icon-trigger" 
+                            title="Tìm kiếm"
+                            style={{
+                                fontSize: '1.3rem',
+                                padding: '0.5rem',
+                                borderRadius: '50%',
+                                transition: 'all 0.3s ease',
+                                textDecoration: 'none',
+                                color: 'var(--color-text-primary)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                            }}
+                            onMouseOver={(e) => {
+                                e.currentTarget.style.color = 'var(--color-primary)';
+                                e.currentTarget.style.backgroundColor = 'rgba(200, 16, 46, 0.1)';
+                                e.currentTarget.style.transform = 'scale(1.1)';
+                            }}
+                            onMouseOut={(e) => {
+                                e.currentTarget.style.color = 'var(--color-text-primary)';
+                                e.currentTarget.style.backgroundColor = 'transparent';
+                                e.currentTarget.style.transform = 'scale(1)';
+                            }}
+                        >
+                            🔍
+                        </Link>
+                        <span 
+                            className="navbar-icon" 
+                            title="Yêu thích"
+                            style={{
+                                fontSize: '1.3rem',
+                                padding: '0.5rem',
+                                borderRadius: '50%',
+                                transition: 'all 0.3s ease',
+                                cursor: 'pointer'
+                            }}
+                            onMouseOver={(e) => {
+                                e.currentTarget.style.color = 'var(--color-primary)';
+                                e.currentTarget.style.backgroundColor = 'rgba(200, 16, 46, 0.1)';
+                                e.currentTarget.style.transform = 'scale(1.1)';
+                            }}
+                            onMouseOut={(e) => {
+                                e.currentTarget.style.color = 'var(--color-text-primary)';
+                                e.currentTarget.style.backgroundColor = 'transparent';
+                                e.currentTarget.style.transform = 'scale(1)';
+                            }}
+                        >
+                            ♡
+                        </span>
+                        <Link 
+                            to="/cart" 
+                            className="navbar-icon cart-icon" 
+                            title="Giỏ hàng"
+                            style={{
+                                fontSize: '1.3rem',
+                                padding: '0.5rem',
+                                borderRadius: '50%',
+                                transition: 'all 0.3s ease',
+                                textDecoration: 'none',
+                                color: 'var(--color-text-primary)',
+                                position: 'relative'
+                            }}
+                            onMouseOver={(e) => {
+                                e.currentTarget.style.color = 'var(--color-primary)';
+                                e.currentTarget.style.backgroundColor = 'rgba(200, 16, 46, 0.1)';
+                                e.currentTarget.style.transform = 'scale(1.1)';
+                            }}
+                            onMouseOut={(e) => {
+                                e.currentTarget.style.color = 'var(--color-text-primary)';
+                                e.currentTarget.style.backgroundColor = 'transparent';
+                                e.currentTarget.style.transform = 'scale(1)';
+                            }}
+                        >
                             🛒
                             {cartCount > 0 && (
-                                <span className="cart-badge">{cartCount > 99 ? '99+' : cartCount}</span>
+                                <span className="cart-badge" style={{
+                                    position: 'absolute',
+                                    top: '-2px',
+                                    right: '-2px',
+                                    backgroundColor: 'var(--color-primary)',
+                                    color: 'white',
+                                    borderRadius: '50%',
+                                    width: '18px',
+                                    height: '18px',
+                                    fontSize: '0.7rem',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontWeight: 'bold'
+                                }}>
+                                    {cartCount > 99 ? '99+' : cartCount}
+                                </span>
                             )}
                         </Link>
                     </div>
@@ -89,7 +178,7 @@ const Navbar = () => {
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
                 <div className="navbar-mobile-menu">
-                    <a href="/san-pham-moi">Sản phẩm mới</a>
+                    <a href="/san-pham">Sản phẩm</a>
                     <a href="/phong-khach">Phòng khách</a>
                     <a href="/phong-ngu">Phòng ngủ</a>
                     <a href="/phong-an">Phòng ăn</a>

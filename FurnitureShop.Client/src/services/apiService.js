@@ -10,6 +10,36 @@ export const apiService = {
         return response.json();
     },
 
+    async searchProducts(searchParams) {
+        const params = {
+            search: searchParams.query,
+            categoryId: searchParams.categoryId,
+            minPrice: searchParams.minPrice,
+            maxPrice: searchParams.maxPrice,
+            material: searchParams.material,
+            sortBy: searchParams.sortBy || 'name',
+            sortOrder: searchParams.sortOrder || 'asc',
+            page: searchParams.page || 1,
+            pageSize: searchParams.pageSize || 12
+        };
+        
+        const query = new URLSearchParams(params).toString();
+        const response = await fetch(`${API_BASE_URL}/products/search?${query}`);
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    },
+
+    async getProductsByCategory(categoryId, params = {}) {
+        const query = new URLSearchParams({ categoryId, ...params }).toString();
+        const response = await fetch(`${API_BASE_URL}/products/category/${categoryId}?${query}`);
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    },
+
     async getProductById(id) {
         const response = await fetch(`${API_BASE_URL}/products/${id}`);
         if (!response.ok) {

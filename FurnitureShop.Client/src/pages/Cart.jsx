@@ -55,13 +55,40 @@ const Cart = () => {
         return (
             <div className="app">
                 <Navbar />
-                <div className="cart-page">
+                <div style={{
+                    backgroundColor: '#f8f9fa',
+                    padding: '2rem 0',
+                    minHeight: '60vh'
+                }}>
                     <div className="container">
-                        <div className="cart-empty">
-                            <div className="cart-empty-icon">🛒</div>
-                            <h2>Vui lòng đăng nhập</h2>
-                            <p>Đăng nhập để xem giỏ hàng của bạn</p>
-                            <Link to="/login" className="btn btn-primary">
+                        <div style={{
+                            textAlign: 'center',
+                            padding: '4rem 2rem',
+                            backgroundColor: 'white',
+                            borderRadius: '8px',
+                            border: '1px solid #e9ecef'
+                        }}>
+                            <div style={{ fontSize: '4rem', marginBottom: '1rem', opacity: 0.5 }}>🛒</div>
+                            <h2 style={{ color: '#333', marginBottom: '1rem', fontSize: '1.5rem' }}>Vui lòng đăng nhập</h2>
+                            <p style={{ color: '#666', marginBottom: '2rem', fontSize: '1rem' }}>
+                                Đăng nhập để xem giỏ hàng của bạn
+                            </p>
+                            <Link 
+                                to="/login" 
+                                style={{
+                                    display: 'inline-block',
+                                    padding: '0.75rem 2rem',
+                                    backgroundColor: '#c8102e',
+                                    color: 'white',
+                                    textDecoration: 'none',
+                                    borderRadius: '4px',
+                                    fontSize: '0.9rem',
+                                    fontWeight: '500',
+                                    transition: 'background 0.3s ease'
+                                }}
+                                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#a00d24'}
+                                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#c8102e'}
+                            >
                                 Đăng nhập ngay
                             </Link>
                         </div>
@@ -77,11 +104,29 @@ const Cart = () => {
         return (
             <div className="app">
                 <Navbar />
-                <div className="cart-page">
+                <div style={{
+                    backgroundColor: '#f8f9fa',
+                    padding: '2rem 0',
+                    minHeight: '60vh'
+                }}>
                     <div className="container">
-                        <div className="cart-loading">
-                            <div className="loading-spinner"></div>
-                            <p>Đang tải giỏ hàng...</p>
+                        <div style={{
+                            textAlign: 'center',
+                            padding: '4rem 2rem',
+                            backgroundColor: 'white',
+                            borderRadius: '8px',
+                            border: '1px solid #e9ecef'
+                        }}>
+                            <div style={{ 
+                                width: '40px',
+                                height: '40px',
+                                border: '3px solid #f3f3f3',
+                                borderTop: '3px solid #c8102e',
+                                borderRadius: '50%',
+                                animation: 'spin 1s linear infinite',
+                                margin: '0 auto 1rem'
+                            }}></div>
+                            <p style={{ color: '#666', fontSize: '1rem' }}>Đang tải giỏ hàng...</p>
                         </div>
                     </div>
                 </div>
@@ -95,13 +140,40 @@ const Cart = () => {
         return (
             <div className="app">
                 <Navbar />
-                <div className="cart-page">
+                <div style={{
+                    backgroundColor: '#f8f9fa',
+                    padding: '2rem 0',
+                    minHeight: '60vh'
+                }}>
                     <div className="container">
-                        <div className="cart-empty">
-                            <div className="cart-empty-icon">🛒</div>
-                            <h2>Giỏ hàng trống</h2>
-                            <p>Bạn chưa có sản phẩm nào trong giỏ hàng</p>
-                            <Link to="/" className="btn btn-primary">
+                        <div style={{
+                            textAlign: 'center',
+                            padding: '4rem 2rem',
+                            backgroundColor: 'white',
+                            borderRadius: '8px',
+                            border: '1px solid #e9ecef'
+                        }}>
+                            <div style={{ fontSize: '4rem', marginBottom: '1rem', opacity: 0.5 }}>🛒</div>
+                            <h2 style={{ color: '#333', marginBottom: '1rem', fontSize: '1.5rem' }}>Giỏ hàng trống</h2>
+                            <p style={{ color: '#666', marginBottom: '2rem', fontSize: '1rem' }}>
+                                Bạn chưa có sản phẩm nào trong giỏ hàng
+                            </p>
+                            <Link 
+                                to="/" 
+                                style={{
+                                    display: 'inline-block',
+                                    padding: '0.75rem 2rem',
+                                    backgroundColor: '#c8102e',
+                                    color: 'white',
+                                    textDecoration: 'none',
+                                    borderRadius: '4px',
+                                    fontSize: '0.9rem',
+                                    fontWeight: '500',
+                                    transition: 'background 0.3s ease'
+                                }}
+                                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#a00d24'}
+                                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#c8102e'}
+                            >
                                 Tiếp tục mua sắm
                             </Link>
                         </div>
@@ -115,156 +187,450 @@ const Cart = () => {
     return (
         <div className="app">
             <Navbar />
-            <div className="cart-page">
+            
+            {/* Bluewood Style Header */}
+            <div style={{
+                backgroundColor: '#f8f9fa',
+                padding: '2rem 0',
+                borderBottom: '1px solid #e9ecef'
+            }}>
                 <div className="container">
-                    <div className="cart-header">
-                        <h1>Giỏ hàng của bạn</h1>
-                        <span className="cart-count">{cart.totalItems} sản phẩm</span>
+                    <div style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        marginBottom: '1rem'
+                    }}>
+                        <div>
+                            <h1 style={{ 
+                                fontSize: '2rem', 
+                                fontWeight: '600',
+                                color: '#333',
+                                margin: '0',
+                                textTransform: 'uppercase'
+                            }}>
+                                Giỏ hàng
+                            </h1>
+                            <p style={{ 
+                                color: '#666',
+                                margin: '0.5rem 0 0 0',
+                                fontSize: '0.95rem'
+                            }}>
+                                {cart.totalItems} sản phẩm trong giỏ hàng
+                            </p>
+                        </div>
                     </div>
 
-                    <div className="cart-content">
-                        {/* Danh sách sản phẩm */}
-                        <div className="cart-items">
-                            <div className="cart-items-header">
-                                <span className="col-product">Sản phẩm</span>
-                                <span className="col-price">Đơn giá</span>
-                                <span className="col-quantity">Số lượng</span>
-                                <span className="col-subtotal">Thành tiền</span>
-                                <span className="col-action"></span>
+                    {/* Breadcrumb */}
+                    <div style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        fontSize: '0.85rem',
+                        color: '#666',
+                        marginBottom: '1rem'
+                    }}>
+                        <span>Trang chủ</span>
+                        <span>/</span>
+                        <span style={{ color: '#c8102e', fontWeight: '500' }}>Giỏ hàng</span>
+                    </div>
+                </div>
+            </div>
+
+            {/* Cart Content */}
+            <div style={{ padding: '3rem 0', backgroundColor: 'white' }}>
+                <div className="container">
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '2rem' }}>
+                        
+                        {/* Cart Items */}
+                        <div>
+                            {/* Cart Items Header */}
+                            <div style={{
+                                display: 'grid',
+                                gridTemplateColumns: '3fr 1fr 1fr 1fr 60px',
+                                gap: '1rem',
+                                padding: '1rem',
+                                backgroundColor: '#f8f9fa',
+                                borderRadius: '8px 8px 0 0',
+                                border: '1px solid #e9ecef',
+                                borderBottom: 'none',
+                                fontSize: '0.9rem',
+                                fontWeight: '600',
+                                color: '#333'
+                            }}>
+                                <span>Sản phẩm</span>
+                                <span>Đơn giá</span>
+                                <span>Số lượng</span>
+                                <span>Thành tiền</span>
+                                <span></span>
                             </div>
 
-                            {cart.items.map((item) => (
-                                <div 
-                                    key={item.cartItemId} 
-                                    className={`cart-item ${updatingItems[item.cartItemId] ? 'updating' : ''}`}
-                                >
-                                    <div className="col-product">
-                                        <img 
-                                            src={item.productImage || 'https://via.placeholder.com/80'} 
-                                            alt={item.productName}
-                                            className="cart-item-image"
-                                        />
-                                        <div className="cart-item-info">
-                                            <h3 className="cart-item-name">{item.productName}</h3>
-                                            <span className="cart-item-category">{item.categoryName}</span>
-                                        </div>
-                                    </div>
-
-                                    <div className="col-price">
-                                        <span className="cart-item-price">{formatPrice(item.unitPrice)}</span>
-                                        {item.originalPrice > item.unitPrice && (
-                                            <span className="cart-item-original-price">
-                                                {formatPrice(item.originalPrice)}
-                                            </span>
-                                        )}
-                                    </div>
-
-                                    <div className="col-quantity">
-                                        <div className="quantity-control">
-                                            <button 
-                                                onClick={() => handleQuantityChange(item.cartItemId, item.quantity - 1, item.stockQuantity)}
-                                                disabled={item.quantity <= 1 || updatingItems[item.cartItemId]}
-                                                className="qty-btn"
-                                            >
-                                                −
-                                            </button>
-                                            <input 
-                                                type="number" 
-                                                value={item.quantity}
-                                                onChange={(e) => {
-                                                    const val = parseInt(e.target.value) || 1;
-                                                    handleQuantityChange(item.cartItemId, val, item.stockQuantity);
+                            {/* Cart Items List */}
+                            <div style={{
+                                border: '1px solid #e9ecef',
+                                borderTop: 'none',
+                                borderRadius: '0 0 8px 8px',
+                                backgroundColor: 'white'
+                            }}>
+                                {cart.items.map((item, index) => (
+                                    <div 
+                                        key={item.cartItemId} 
+                                        style={{
+                                            display: 'grid',
+                                            gridTemplateColumns: '3fr 1fr 1fr 1fr 60px',
+                                            gap: '1rem',
+                                            padding: '1.5rem 1rem',
+                                            borderBottom: index < cart.items.length - 1 ? '1px solid #e9ecef' : 'none',
+                                            alignItems: 'center',
+                                            opacity: updatingItems[item.cartItemId] ? 0.6 : 1,
+                                            transition: 'opacity 0.3s ease'
+                                        }}
+                                    >
+                                        {/* Product Info */}
+                                        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                                            <img 
+                                                src={item.productImage || 'https://via.placeholder.com/80'} 
+                                                alt={item.productName}
+                                                style={{
+                                                    width: '80px',
+                                                    height: '80px',
+                                                    objectFit: 'cover',
+                                                    borderRadius: '4px',
+                                                    border: '1px solid #e9ecef'
                                                 }}
-                                                min="1"
-                                                max={item.stockQuantity}
-                                                className="qty-input"
                                             />
+                                            <div>
+                                                <h3 style={{
+                                                    margin: '0 0 0.5rem 0',
+                                                    fontSize: '1rem',
+                                                    fontWeight: '500',
+                                                    color: '#333',
+                                                    lineHeight: '1.4'
+                                                }}>
+                                                    {item.productName}
+                                                </h3>
+                                                <span style={{
+                                                    fontSize: '0.85rem',
+                                                    color: '#666',
+                                                    textTransform: 'uppercase',
+                                                    letterSpacing: '0.05em'
+                                                }}>
+                                                    {item.categoryName}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        {/* Price */}
+                                        <div>
+                                            <div style={{
+                                                fontSize: '1rem',
+                                                fontWeight: '600',
+                                                color: '#c8102e'
+                                            }}>
+                                                {formatPrice(item.unitPrice)}
+                                            </div>
+                                            {item.originalPrice > item.unitPrice && (
+                                                <div style={{
+                                                    fontSize: '0.85rem',
+                                                    color: '#999',
+                                                    textDecoration: 'line-through',
+                                                    marginTop: '0.25rem'
+                                                }}>
+                                                    {formatPrice(item.originalPrice)}
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Quantity */}
+                                        <div>
+                                            <div style={{
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                border: '1px solid #e9ecef',
+                                                borderRadius: '4px',
+                                                overflow: 'hidden'
+                                            }}>
+                                                <button 
+                                                    onClick={() => handleQuantityChange(item.cartItemId, item.quantity - 1, item.stockQuantity)}
+                                                    disabled={item.quantity <= 1 || updatingItems[item.cartItemId]}
+                                                    style={{
+                                                        width: '32px',
+                                                        height: '32px',
+                                                        border: 'none',
+                                                        backgroundColor: '#f8f9fa',
+                                                        cursor: item.quantity <= 1 || updatingItems[item.cartItemId] ? 'not-allowed' : 'pointer',
+                                                        fontSize: '1rem',
+                                                        transition: 'background 0.3s ease'
+                                                    }}
+                                                    onMouseOver={(e) => {
+                                                        if (item.quantity > 1 && !updatingItems[item.cartItemId]) {
+                                                            e.currentTarget.style.backgroundColor = '#e9ecef';
+                                                        }
+                                                    }}
+                                                    onMouseOut={(e) => {
+                                                        e.currentTarget.style.backgroundColor = '#f8f9fa';
+                                                    }}
+                                                >
+                                                    −
+                                                </button>
+                                                <input 
+                                                    type="number" 
+                                                    value={item.quantity}
+                                                    onChange={(e) => {
+                                                        const val = parseInt(e.target.value) || 1;
+                                                        handleQuantityChange(item.cartItemId, val, item.stockQuantity);
+                                                    }}
+                                                    min="1"
+                                                    max={item.stockQuantity}
+                                                    style={{
+                                                        width: '50px',
+                                                        height: '32px',
+                                                        border: 'none',
+                                                        textAlign: 'center',
+                                                        fontSize: '0.9rem',
+                                                        outline: 'none'
+                                                    }}
+                                                />
+                                                <button 
+                                                    onClick={() => handleQuantityChange(item.cartItemId, item.quantity + 1, item.stockQuantity)}
+                                                    disabled={item.quantity >= item.stockQuantity || updatingItems[item.cartItemId]}
+                                                    style={{
+                                                        width: '32px',
+                                                        height: '32px',
+                                                        border: 'none',
+                                                        backgroundColor: '#f8f9fa',
+                                                        cursor: item.quantity >= item.stockQuantity || updatingItems[item.cartItemId] ? 'not-allowed' : 'pointer',
+                                                        fontSize: '1rem',
+                                                        transition: 'background 0.3s ease'
+                                                    }}
+                                                    onMouseOver={(e) => {
+                                                        if (item.quantity < item.stockQuantity && !updatingItems[item.cartItemId]) {
+                                                            e.currentTarget.style.backgroundColor = '#e9ecef';
+                                                        }
+                                                    }}
+                                                    onMouseOut={(e) => {
+                                                        e.currentTarget.style.backgroundColor = '#f8f9fa';
+                                                    }}
+                                                >
+                                                    +
+                                                </button>
+                                            </div>
+                                            {item.stockQuantity < 10 && (
+                                                <div style={{
+                                                    fontSize: '0.75rem',
+                                                    color: '#dc3545',
+                                                    marginTop: '0.5rem'
+                                                }}>
+                                                    Còn {item.stockQuantity} sản phẩm
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Subtotal */}
+                                        <div style={{
+                                            fontSize: '1rem',
+                                            fontWeight: '600',
+                                            color: '#333'
+                                        }}>
+                                            {formatPrice(item.subtotal)}
+                                        </div>
+
+                                        {/* Remove Button */}
+                                        <div>
                                             <button 
-                                                onClick={() => handleQuantityChange(item.cartItemId, item.quantity + 1, item.stockQuantity)}
-                                                disabled={item.quantity >= item.stockQuantity || updatingItems[item.cartItemId]}
-                                                className="qty-btn"
+                                                onClick={() => handleRemoveItem(item.cartItemId, item.productName)}
+                                                style={{
+                                                    width: '32px',
+                                                    height: '32px',
+                                                    border: '1px solid #dc3545',
+                                                    backgroundColor: 'white',
+                                                    color: '#dc3545',
+                                                    borderRadius: '4px',
+                                                    cursor: 'pointer',
+                                                    fontSize: '0.9rem',
+                                                    transition: 'all 0.3s ease'
+                                                }}
+                                                onMouseOver={(e) => {
+                                                    e.currentTarget.style.backgroundColor = '#dc3545';
+                                                    e.currentTarget.style.color = 'white';
+                                                }}
+                                                onMouseOut={(e) => {
+                                                    e.currentTarget.style.backgroundColor = 'white';
+                                                    e.currentTarget.style.color = '#dc3545';
+                                                }}
+                                                title="Xóa sản phẩm"
+                                                disabled={updatingItems[item.cartItemId]}
                                             >
-                                                +
+                                                🗑️
                                             </button>
                                         </div>
-                                        {item.stockQuantity < 10 && (
-                                            <span className="stock-warning">Còn {item.stockQuantity} sản phẩm</span>
-                                        )}
                                     </div>
+                                ))}
 
-                                    <div className="col-subtotal">
-                                        <span className="cart-item-subtotal">{formatPrice(item.subtotal)}</span>
-                                    </div>
-
-                                    <div className="col-action">
-                                        <button 
-                                            onClick={() => handleRemoveItem(item.cartItemId, item.productName)}
-                                            className="btn-remove"
-                                            title="Xóa sản phẩm"
-                                            disabled={updatingItems[item.cartItemId]}
-                                        >
-                                            🗑️
-                                        </button>
-                                    </div>
+                                {/* Cart Actions */}
+                                <div style={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    padding: '1.5rem 1rem',
+                                    gap: '1rem'
+                                }}>
+                                    <Link 
+                                        to="/" 
+                                        style={{
+                                            padding: '0.75rem 1.5rem',
+                                            backgroundColor: 'white',
+                                            color: '#333',
+                                            textDecoration: 'none',
+                                            border: '1px solid #e9ecef',
+                                            borderRadius: '4px',
+                                            fontSize: '0.9rem',
+                                            fontWeight: '500',
+                                            transition: 'all 0.3s ease'
+                                        }}
+                                        onMouseOver={(e) => {
+                                            e.currentTarget.style.backgroundColor = '#f8f9fa';
+                                            e.currentTarget.style.borderColor = '#c8102e';
+                                        }}
+                                        onMouseOut={(e) => {
+                                            e.currentTarget.style.backgroundColor = 'white';
+                                            e.currentTarget.style.borderColor = '#e9ecef';
+                                        }}
+                                    >
+                                        ← Tiếp tục mua sắm
+                                    </Link>
+                                    <button 
+                                        onClick={handleClearCart} 
+                                        style={{
+                                            padding: '0.75rem 1.5rem',
+                                            backgroundColor: 'white',
+                                            color: '#dc3545',
+                                            border: '1px solid #dc3545',
+                                            borderRadius: '4px',
+                                            fontSize: '0.9rem',
+                                            fontWeight: '500',
+                                            cursor: 'pointer',
+                                            transition: 'all 0.3s ease'
+                                        }}
+                                        onMouseOver={(e) => {
+                                            e.currentTarget.style.backgroundColor = '#dc3545';
+                                            e.currentTarget.style.color = 'white';
+                                        }}
+                                        onMouseOut={(e) => {
+                                            e.currentTarget.style.backgroundColor = 'white';
+                                            e.currentTarget.style.color = '#dc3545';
+                                        }}
+                                    >
+                                        Xóa giỏ hàng
+                                    </button>
                                 </div>
-                            ))}
-
-                            <div className="cart-actions">
-                                <Link to="/" className="btn btn-outline">
-                                    ← Tiếp tục mua sắm
-                                </Link>
-                                <button onClick={handleClearCart} className="btn btn-outline btn-danger">
-                                    Xóa giỏ hàng
-                                </button>
                             </div>
                         </div>
 
-                        {/* Tổng cộng */}
-                        <div className="cart-summary">
-                            <h3>Tóm tắt đơn hàng</h3>
-                            
-                            <div className="summary-row">
-                                <span>Tạm tính ({cart.totalItems} sản phẩm)</span>
-                                <span>{formatPrice(cart.totalAmount)}</span>
-                            </div>
-                            
-                            <div className="summary-row">
-                                <span>Phí vận chuyển</span>
-                                <span className="shipping-note">Tính khi thanh toán</span>
-                            </div>
-
-                            <div className="summary-divider"></div>
-                            
-                            <div className="summary-row total">
-                                <span>Tổng cộng</span>
-                                <span className="total-amount">{formatPrice(cart.totalAmount)}</span>
-                            </div>
-
-                            <button 
-                                onClick={() => navigate('/checkout')}
-                                className="btn btn-primary btn-checkout"
-                            >
-                                Tiến hành thanh toán
-                            </button>
-
-                            <div className="cart-benefits">
-                                <div className="benefit-item">
-                                    <span className="benefit-icon">🚚</span>
-                                    <span>Miễn phí vận chuyển đơn từ 5 triệu</span>
+                        {/* Cart Summary */}
+                        <div>
+                            <div style={{
+                                backgroundColor: '#f8f9fa',
+                                borderRadius: '8px',
+                                padding: '1.5rem',
+                                border: '1px solid #e9ecef',
+                                position: 'sticky',
+                                top: '2rem'
+                            }}>
+                                <h3 style={{
+                                    margin: '0 0 1.5rem 0',
+                                    fontSize: '1.2rem',
+                                    fontWeight: '600',
+                                    color: '#333',
+                                    textTransform: 'uppercase',
+                                    borderBottom: '2px solid #c8102e',
+                                    paddingBottom: '0.5rem'
+                                }}>
+                                    Tóm tắt đơn hàng
+                                </h3>
+                                
+                                <div style={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    marginBottom: '1rem',
+                                    fontSize: '0.95rem'
+                                }}>
+                                    <span style={{ color: '#666' }}>Tạm tính ({cart.totalItems} sản phẩm)</span>
+                                    <span style={{ fontWeight: '500', color: '#333' }}>
+                                        {formatPrice(cart.totalAmount)}
+                                    </span>
                                 </div>
-                                <div className="benefit-item">
-                                    <span className="benefit-icon">🔄</span>
-                                    <span>Đổi trả trong 30 ngày</span>
+                                
+                                <div style={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    marginBottom: '1rem',
+                                    fontSize: '0.95rem'
+                                }}>
+                                    <span style={{ color: '#666' }}>Phí vận chuyển</span>
+                                    <span style={{ color: '#666', fontStyle: 'italic' }}>
+                                        Tính khi thanh toán
+                                    </span>
                                 </div>
-                                <div className="benefit-item">
-                                    <span className="benefit-icon">🛡️</span>
-                                    <span>Bảo hành chính hãng</span>
+
+                                <div style={{
+                                    height: '1px',
+                                    backgroundColor: '#e9ecef',
+                                    margin: '1.5rem 0'
+                                }}></div>
+                                
+                                <div style={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    marginBottom: '2rem',
+                                    fontSize: '1.1rem',
+                                    fontWeight: '600'
+                                }}>
+                                    <span>Tổng cộng</span>
+                                    <span style={{ color: '#c8102e', fontSize: '1.3rem' }}>
+                                        {formatPrice(cart.totalAmount)}
+                                    </span>
+                                </div>
+
+                                <button 
+                                    onClick={() => navigate('/checkout')}
+                                    style={{
+                                        width: '100%',
+                                        padding: '1rem',
+                                        backgroundColor: '#c8102e',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '4px',
+                                        fontSize: '1rem',
+                                        fontWeight: '600',
+                                        cursor: 'pointer',
+                                        transition: 'background 0.3s ease',
+                                        textTransform: 'uppercase'
+                                    }}
+                                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#a00d24'}
+                                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#c8102e'}
+                                >
+                                    Tiến hành thanh toán
+                                </button>
+
+                                <div style={{
+                                    marginTop: '1rem',
+                                    padding: '1rem',
+                                    backgroundColor: 'white',
+                                    borderRadius: '4px',
+                                    border: '1px solid #e9ecef',
+                                    fontSize: '0.85rem',
+                                    color: '#666',
+                                    textAlign: 'center'
+                                }}>
+                                    <div style={{ marginBottom: '0.5rem' }}>🔒 Bảo mật thanh toán</div>
+                                    <div>Thông tin của bạn được mã hóa và bảo vệ</div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
             <Footer />
         </div>
     );

@@ -124,7 +124,7 @@ function App() {
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">Sản phẩm mới</h2>
-            <a href="/san-pham-moi" className="section-link">
+            <a href="/san-pham" className="section-link">
               Xem tất cả →
             </a>
           </div>
@@ -182,13 +182,44 @@ function App() {
         </div>
       </section>
 
-      {/* Section: Không gian */}
+      {/* Section: Khám phá theo không gian */}
       <section className="section">
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">Khám phá theo không gian</h2>
             <a href="/khong-gian" className="section-link">
               Xem tất cả →
+            </a>
+          </div>
+
+          {/* Hiển thị các không gian chính */}
+          <div className="grid grid-2" style={{ gap: '2rem', marginBottom: '3rem' }}>
+            <a href="/phong-khach" className="subcategory-card" style={{ textDecoration: 'none' }}>
+              <div className="subcategory-image" style={{ height: '200px', overflow: 'hidden', borderRadius: '8px' }}>
+                <img 
+                  src="https://images.unsplash.com/photo-1549497538-592b2c7c5e5b?auto=format&fit=crop&w=800&q=80" 
+                  alt="Phòng khách" 
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              <div className="subcategory-info" style={{ padding: '1rem', textAlign: 'center' }}>
+                <span className="subcategory-name" style={{ fontSize: '1.2rem', fontWeight: 'bold' }}>Phòng khách</span>
+                <p style={{ color: '#666', margin: '0.5rem 0 0' }}>Sofa, bàn kệ, kệ tivi</p>
+              </div>
+            </a>
+            
+            <a href="/phong-ngu" className="subcategory-card" style={{ textDecoration: 'none' }}>
+              <div className="subcategory-image" style={{ height: '200px', overflow: 'hidden', borderRadius: '8px' }}>
+                <img 
+                  src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" 
+                  alt="Phòng ngủ" 
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              <div className="subcategory-info" style={{ padding: '1rem', textAlign: 'center' }}>
+                <span className="subcategory-name" style={{ fontSize: '1.2rem', fontWeight: 'bold' }}>Phòng ngủ</span>
+                <p style={{ color: '#666', margin: '0.5rem 0 0' }}>Giường, tủ, bàn trang điểm</p>
+              </div>
             </a>
           </div>
 

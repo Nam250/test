@@ -92,13 +92,27 @@ const ProductCard = ({
 
                 <div className="product-actions">
                     <button
-                        className={`product-action-btn ${loading ? 'loading' : ''} ${message ? 'has-message' : ''}`}
+                        className={`product-add-to-cart ${loading ? 'loading' : ''} ${message ? 'has-message' : ''}`}
                         onClick={handleAddToCart}
                         disabled={loading}
                     >
-                        {loading ? '...' : message || 'Thêm vào giỏ'}
+                        {loading ? (
+                            <span className="loading-spinner">⟳</span>
+                        ) : message ? (
+                            <span className="success-message">✓ Đã thêm</span>
+                        ) : (
+                            <span className="btn-text">
+                                <span className="cart-icon">🛒</span>
+                                Thêm vào giỏ
+                            </span>
+                        )}
                     </button>
-                    <Link to={`/product/${id}`} className="product-action-btn">Xem thêm</Link>
+                    <Link to={`/product/${id}`} className="product-view-more">
+                        <span className="btn-text">
+                            <span className="eye-icon">👁️</span>
+                            Xem thêm
+                        </span>
+                    </Link>
                 </div>
             </div>
         </div>
