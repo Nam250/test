@@ -1,4 +1,4 @@
-git remote -vimport React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Navbar from '../components/navbar';
 import ProductCard from '../components/ProductCard';
 import Footer from '../components/Footer';
